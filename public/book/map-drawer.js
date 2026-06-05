@@ -451,6 +451,7 @@ function initMap() {
         const marker = L.marker([loc.lat, loc.lng], {icon: grey}).addTo(map);
 
         if (!isMobile) {
+            const isEvaluation = mapDrawerSource === 'evaluation';
             marker.bindPopup(`
                 <div style="width:240px;font-family:inherit;">
                     <img src="${loc.image}" alt="${loc.name}" style="width:100%;height:120px;object-fit:cover;border-radius:8px 8px 0 0;display:block;">
@@ -464,13 +465,19 @@ function initMap() {
                             <i class="fas fa-phone" style="font-size:11px;"></i>
                             <span>${loc.phone}</span>
                         </a>
-                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-                            <button onclick="useCampus(${loc.id})" style="padding:8px 10px;background:#E02628;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;transition:opacity 0.2s;" onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'">
-                                Use Location
-                            </button>
-                            <button onclick="handleGoToCenterPage(${loc.id})" style="padding:8px 10px;background:#fff;color:#E02628;border:1px solid #E02628;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='#fee2e2'" onmouseout="this.style.background='#fff'">
-                                Go to Center Page
-                            </button>
+                        <div style="display:grid;grid-template-columns:${isEvaluation ? '1fr' : '1fr 1fr'};gap:6px;">
+                            ${isEvaluation ? `
+                                <button onclick="handleScheduleEvaluation()" style="padding:8px 10px;background:#E02628;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;transition:opacity 0.2s;" onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'">
+                                    Schedule an evaluation
+                                </button>
+                            ` : `
+                                <button onclick="useCampus(${loc.id})" style="padding:8px 10px;background:#E02628;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;transition:opacity 0.2s;" onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'">
+                                    Use Location
+                                </button>
+                                <button onclick="handleGoToCenterPage(${loc.id})" style="padding:8px 10px;background:#fff;color:#E02628;border:1px solid #E02628;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='#fee2e2'" onmouseout="this.style.background='#fff'">
+                                    Go to Center Page
+                                </button>
+                            `}
                         </div>
                     </div>
                 </div>
@@ -593,6 +600,7 @@ function applySelectedCampus(campus) {
     updateFindCampusInfo(campus);
     updateScheduleLinks(campus);
     updateCTACallUs(campus);
+    updateCTACallout(campus);
     // Notify other components (e.g. CampusTeam carousel) that the selected campus changed.
     document.dispatchEvent(new CustomEvent('campus:selected', { detail: campus }));
 }
@@ -616,6 +624,18 @@ function updateCTACallUs(campus) {
     el.querySelectorAll('[data-cta-campus-email-link]').forEach(n => {
         if (campus.email) n.href = `mailto:${campus.email}`;
     });
+}
+
+// 更新 CTA Callout 校区名称和电话（Find out where they really stand 部分）
+function updateCTACallout(campus) {
+    if (!campus) return;
+    const campusNameEl = document.getElementById('ctaCalloutCampus');
+    const phoneEl = document.getElementById('ctaCalloutPhone');
+    if (campusNameEl) campusNameEl.textContent = campus.name || 'Cupertino';
+    if (phoneEl) {
+        phoneEl.textContent = campus.phone || '669-295-7579';
+        phoneEl.href = `tel:${campus.phone}` || 'tel:6692957579';
+    }
 }
 
 // 更新 Find a Campus 悬浮卡片信息
