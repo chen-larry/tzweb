@@ -127,8 +127,8 @@ function openMapDrawer(source = 'findCampus') {
     // 恢复 localStorage 中已确认选中的校区，置顶并高亮
     try {
         const saved = JSON.parse(localStorage.getItem('selectedCampus') || 'null');
-        if (saved && saved.id) {
-            const match = locations.find(l => l.id === saved.id);
+        if (saved && saved.id !== null && saved.id !== undefined) {
+            const match = locations.find(l => l.id === parseInt(saved.id));
             if (match) {
                 selectedLocation = match;
                 pinnedLocationId = match.id;
@@ -550,7 +550,7 @@ function useCampus(locId) {
     const target = locations.find(l => l.id === locId);
     if (!target) return;
 
-    // 保存完整校区信息到 localStorage
+    // 保存完整校区信息到 localStorage（包含 lat/lng 以备 goToEvaluationPage 使用）
     const campusData = {
         id: target.id,
         name: target.name,
@@ -559,6 +559,8 @@ function useCampus(locId) {
         phone: target.phone,
         email: target.email,
         slug: target.name.toLowerCase().replace(/\s+/g, '-'),
+        lat: target.lat,
+        lng: target.lng,
     };
     localStorage.setItem('selectedCampus', JSON.stringify(campusData));
 
@@ -637,6 +639,10 @@ function updateFindCampusButton(campusName) {
             labelEl.textContent = campusName || 'Find Location';
         }
     });
+    // 确保按钮的 title 属性也更新，便于用户了解当前选择
+    buttons.forEach(btn => {
+        btn.title = campusName ? `Selected: ${campusName}` : 'Find Location';
+    });
 }
 
 // 修改所有 Schedule Evaluation 链接，附加 campus 参数
@@ -664,8 +670,12 @@ function updateScheduleLinks(campus) {
 function restoreSelectedCampus() {
     try {
         const saved = JSON.parse(localStorage.getItem('selectedCampus') || 'null');
-        if (saved && saved.name) {
-            applySelectedCampus(saved);
+        if (saved && saved.name && saved.id !== null && saved.id !== undefined) {
+            // 验证该校区确实存在于 locations 列表中
+            const exists = locations.find(l => l.id === parseInt(saved.id));
+            if (exists) {
+                applySelectedCampus(saved);
+            }
         }
     } catch (e) {}
 }
@@ -675,8 +685,8 @@ function scheduleEvaluation() {
     // 检查 localStorage 中是否已保存校区
     try {
         const saved = JSON.parse(localStorage.getItem('selectedCampus') || 'null');
-        if (saved && saved.id) {
-            const target = locations.find(l => l.id === saved.id);
+        if (saved && saved.id !== null && saved.id !== undefined) {
+            const target = locations.find(l => l.id === parseInt(saved.id));
             if (target) {
                 // 已有保存的校区，直接跳转到预约页面
                 goToEvaluationPage(target);

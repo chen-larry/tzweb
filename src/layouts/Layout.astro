@@ -61,6 +61,9 @@ const {
         if (typeof initMapDrawer === 'function' && !document.getElementById('mapOverlay')) {
           initMapDrawer();
         }
+        if (typeof restoreSelectedCampus === 'function') {
+          restoreSelectedCampus();
+        }
       });
     </script>
   </head>
