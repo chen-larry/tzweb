@@ -169,15 +169,17 @@ const campuses = [
   }
 
   .schedule-tab.active {
-    @apply bg-brand text-white cursor-pointer;
+    background-color: var(--color-brand);
+    color: white;
+    cursor: pointer;
   }
 
   .schedule-tab.active:hover {
-    @apply opacity-90;
+    opacity: 0.9;
   }
 </style>
 
-<script>
+<script define:vars={{ campusesData: campuses }}>
   let carouselIndex = 0;
   let isAutoRotating = true;
   const campuses = [
@@ -190,6 +192,12 @@ const campuses = [
     { name: 'Redwood City', image: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=600&q=80' },
     { name: 'Milpitas', image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80' }
   ];
+
+  const brandColor = '#E02628';
+  const brandPaleColor = '#fee2e2';
+  const whiteColor = '#ffffff';
+  const mutedTextColor = '#7a7a7a';
+  const borderColor = '#ececec';
 
   function autoRotateCarousel() {
     if (!isAutoRotating) return;
@@ -213,24 +221,26 @@ const campuses = [
     }, 300);
   }
 
-  function prevCampus() {
+  window.prevCampus = function() {
     isAutoRotating = false;
     rotateCarousel(-1);
-  }
+  };
 
-  function nextCampus() {
+  window.nextCampus = function() {
     isAutoRotating = false;
     rotateCarousel(1);
-  }
+  };
 
-  function selectCampus(button, campusName, imageUrl) {
+  window.selectCampus = function(button, campusName, imageUrl) {
     document.querySelectorAll('.campus-btn').forEach(btn => {
-      btn.classList.remove('bg-brand', 'text-white', 'border-brand');
-      btn.classList.add('bg-white', 'text-fg-muted', 'border-border');
+      btn.style.backgroundColor = whiteColor;
+      btn.style.color = mutedTextColor;
+      btn.style.borderColor = borderColor;
     });
 
-    button.classList.remove('bg-white', 'text-fg-muted', 'border-border');
-    button.classList.add('bg-brand', 'text-white', 'border-brand');
+    button.style.backgroundColor = brandColor;
+    button.style.color = whiteColor;
+    button.style.borderColor = brandColor;
 
     isAutoRotating = false;
 
@@ -248,15 +258,20 @@ const campuses = [
       img.classList.remove('fade-out');
       img.classList.add('fade-in');
     }, 300);
-  }
+  };
 
-  function openDay(event, day) {
-    document.querySelectorAll('.schedule-tab').forEach(tab => tab.classList.remove('active', 'bg-brand', 'text-white'));
-    event.target.classList.add('active', 'bg-brand', 'text-white');
+  window.openDay = function(event, day) {
+    document.querySelectorAll('.schedule-tab').forEach(tab => {
+      tab.style.backgroundColor = 'transparent';
+      tab.style.color = mutedTextColor;
+    });
+
+    event.target.style.backgroundColor = brandColor;
+    event.target.style.color = whiteColor;
 
     document.querySelectorAll('.schedule-panel').forEach(panel => panel.classList.remove('active'));
     document.getElementById(day).classList.add('active');
-  }
+  };
 
   setInterval(autoRotateCarousel, 5000);
 </script>
