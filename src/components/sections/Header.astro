@@ -118,13 +118,14 @@ const navItems = [
         </a>
       </div>
 
-      <a
-        href="/book/index.html"
-        class="self-start h-24 flex flex-col items-center justify-center px-6 md:px-8 bg-brand text-white text-sm font-bold leading-tight whitespace-nowrap hover:opacity-90 transition rounded-b-[16px] shadow-[0_4px_8px_0_rgba(0,0,0,0.15)] mr-8 md:mr-12"
+      <button
+        type="button"
+        onclick="if (typeof openEvaluationMapDrawer === 'function') openEvaluationMapDrawer();"
+        class="self-start h-24 flex flex-col items-center justify-center px-6 md:px-8 bg-brand text-white text-sm font-bold leading-tight whitespace-nowrap hover:opacity-90 transition rounded-b-[16px] shadow-[0_4px_8px_0_rgba(0,0,0,0.15)] mr-8 md:mr-12 border-none cursor-pointer"
       >
         <span>Schedule an</span>
         <span>Evaluation</span>
-      </a>
+      </button>
     </div>
   </div>
 </header>

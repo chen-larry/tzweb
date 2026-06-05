@@ -1,0 +1,39 @@
+---
+const stats = [
+  {
+    value: '25%',
+    label: 'Test score growth',
+    support: 'In just 4 months',
+  },
+  {
+    value: '35%',
+    label: 'Faster than traditional school',
+    support: 'A full grade in 7 months',
+  },
+  {
+    value: '90%+',
+    label: 'Families re-enroll',
+    support: 'Across 8 Bay Area centers',
+  },
+];
+---
+
+<section id="outcomes" class="bg-bg overflow-hidden pb-20 md:pb-28">
+  <div class="mx-auto max-w-[1240px] px-6 pt-4 md:pt-6">
+    {/* Stats strip */}
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-0 md:divide-x divide-border border-y border-border py-10">
+      {stats.map((s, i) => (
+        <div
+          class="reveal-up text-center px-6"
+          style={`transition-delay: ${i * 120}ms;`}
+        >
+          <div class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-brand leading-none tracking-tight tabular-nums">
+            {s.value}
+          </div>
+          <p class="mt-3 text-fg-muted leading-snug font-medium">{s.label}</p>
+          <p class="mt-2 text-sm text-fg-subtle leading-snug">{s.support}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

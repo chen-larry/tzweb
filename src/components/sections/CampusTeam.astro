@@ -1,0 +1,424 @@
+---
+const teachers = [
+  {
+    name: 'Gilian',
+    photo: '/assets/photos/teacher/Gilian.jpg',
+    campus: 'Cupertino',
+    slug: 'cupertino',
+    tagline: 'Math made calm and clear.',
+    bio:
+      'Ten years of teaching K–8 math. Specializes in helping anxious learners rebuild confidence and develop a real understanding of number sense.',
+    accent: 'from-brand/55 via-brand/30 to-bg-soft',
+  },
+  {
+    name: 'Katrina',
+    photo: '/assets/photos/teacher/Katrina.webp',
+    campus: 'Sunnyvale',
+    slug: 'sunnyvale',
+    tagline: 'Reading should feel like an adventure.',
+    bio:
+      'ELA specialist who turns reluctant readers into voracious ones. Builds vocabulary and writing fluency through stories kids actually want to read.',
+    accent: 'from-info/55 via-info/30 to-bg-soft',
+  },
+  {
+    name: 'McKenzie',
+    photo: '/assets/photos/teacher/McKenzie.jpg',
+    campus: 'Milpitas',
+    slug: 'milpitas',
+    tagline: "Where 'I don't get it' turns into 'I got this.'",
+    bio:
+      'STEM-trained tutor who breaks every concept into bite-sized steps. Loves the moment a student solves a problem they thought was impossible.',
+    accent: 'from-warn/55 via-warn/30 to-bg-soft',
+  },
+  {
+    name: 'Richard',
+    photo: '/assets/photos/teacher/Richard.jpg',
+    campus: 'Fremont',
+    slug: 'fremont',
+    tagline: 'Building thinkers, not test-takers.',
+    bio:
+      "Senior instructor with two decades of classroom experience. Focuses on the 'why' behind every formula so students can reason through anything.",
+    accent: 'from-success/55 via-success/30 to-bg-soft',
+  },
+  {
+    name: 'Samantha',
+    photo: '/assets/photos/teacher/Samantha.jpg',
+    campus: 'Union City',
+    slug: 'union-city',
+    tagline: 'Words are tools — let me show you how to use them.',
+    bio:
+      'ELA lead with a knack for unlocking confident writing. Helps students find their voice through structured practice and patient feedback.',
+    accent: 'from-brand/55 via-brand/30 to-bg-soft',
+  },
+  {
+    name: 'Sophia',
+    photo: '/assets/photos/teacher/Sophia.jpg',
+    campus: 'Millbrae',
+    slug: 'millbrae',
+    tagline: 'Patient, structured, relentlessly encouraging.',
+    bio:
+      "Curriculum lead who designs personalized learning tracks. Has a special gift for working with students who've been told they 'aren't math people.'",
+    accent: 'from-info/55 via-info/30 to-bg-soft',
+  },
+  {
+    name: 'Tanisha',
+    photo: '/assets/photos/teacher/Tanisha.jpeg',
+    campus: 'Redwood City',
+    slug: 'redwood-city',
+    tagline: 'Where reading clicks, learning takes off.',
+    bio:
+      'ELA tutor who scaffolds reading comprehension and writing skills. Believes every child can become a strong reader with the right support.',
+    accent: 'from-warn/55 via-warn/30 to-bg-soft',
+  },
+  {
+    name: 'Tom',
+    photo: '/assets/photos/teacher/Tom.webp',
+    campus: 'Campbell',
+    slug: 'campbell',
+    tagline: 'Math, but make it actually fun.',
+    bio:
+      'Tutor who weaves real-world examples into every lesson. Students leave understanding not just how to solve problems, but where math shows up in life.',
+    accent: 'from-success/55 via-success/30 to-bg-soft',
+  },
+];
+---
+
+<section id="team" class="bg-bg-pale overflow-hidden">
+  <div class="mx-auto max-w-[1240px] px-6 py-20 md:py-28">
+    {/* Centered title */}
+    <div class="text-center mx-auto reveal-up">
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-fg leading-[1.15] tracking-tight">
+        Meet the Dedicated <span class="text-brand">Center Managers</span> Rooted in Your Community
+      </h2>
+    </div>
+
+    {/* lg: 5-column grid (featured centered, 3 hidden) — below lg: scrollable carousel.
+        Prev/Next arrows shift the featured slug by ±1 (in original order) on every breakpoint. */}
+    <div class="relative mt-12 md:mt-16 -mx-6 reveal-up">
+      <button
+        data-team-prev
+        aria-label="Previous teacher"
+        class="hidden md:grid absolute left-2 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-bg shadow-card place-items-center text-fg hover:bg-brand hover:text-white active:scale-95 transition cursor-pointer"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button
+        data-team-next
+        aria-label="Next teacher"
+        class="hidden md:grid absolute right-2 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-bg shadow-card place-items-center text-fg hover:bg-brand hover:text-white active:scale-95 transition cursor-pointer"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+
+      <div
+        data-team-track
+        class="team-track flex gap-4 md:gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth px-6 pb-4 lg:grid lg:grid-cols-5 lg:gap-4 lg:overflow-visible lg:px-12 lg:items-start"
+      >
+        {teachers.map((t) => (
+          <article
+            data-team-card
+            data-campus-slug={t.slug}
+            data-teacher-name={t.name}
+            data-campus-name={t.campus}
+            class="team-card group snap-start relative shrink-0 w-[260px] md:w-[300px] lg:w-auto rounded-2xl shadow-[0_2px_10px_-4px_rgba(0,0,0,0.08)] overflow-hidden transition-all duration-300"
+          >
+            {/* Image layer — default. Full-bleed photo with name + tagline overlaid. */}
+            <div class={`team-image-layer relative bg-gradient-to-b ${t.accent}`}>
+              <div class="team-image-photo aspect-[3/4]">
+                <img
+                  src={t.photo}
+                  alt={t.name}
+                  loading="lazy"
+                  class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+
+              {/* Gradient for text readability */}
+              <div
+                aria-hidden="true"
+                class="team-image-gradient absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/85 via-black/40 to-transparent"
+              ></div>
+
+              {/* "Your Center" badge — only shown on the home-campus card (data-home="true") */}
+              <span
+                data-selected-badge
+                class="selected-badge absolute top-3 left-3 z-10 items-center gap-1 px-2.5 py-1 rounded-pill bg-brand text-white text-[10px] font-bold uppercase tracking-wider shadow-md"
+              >
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+                Your Center
+              </span>
+
+              <span class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-pill bg-white/90 backdrop-blur text-fg text-[10px] font-bold uppercase tracking-wider shadow-sm">
+                {t.campus}
+              </span>
+
+              {/* Name + tagline overlay (md+ only — mobile shows them in the text panel below) */}
+              <div class="team-image-overlay absolute left-5 right-5 bottom-5">
+                <h3 class="text-white font-bold text-lg leading-tight drop-shadow">{t.name}</h3>
+                <p class="mt-1 text-white/90 text-[12px] leading-snug">{t.tagline}</p>
+              </div>
+            </div>
+
+            {/* Hover/text layer — white panel with full bio. md+: revealed on hover.
+                Mobile: shown below the photo as the always-visible info panel. */}
+            <div class="team-hover-layer bg-bg p-5 flex flex-col">
+              <span class="team-hover-campus inline-flex self-start px-2.5 py-1 rounded-pill bg-bg-soft text-fg text-[10px] font-bold uppercase tracking-wider">
+                {t.campus}
+              </span>
+              <h3 class="mt-3 font-bold text-fg text-lg leading-tight">{t.name}</h3>
+              <p class="mt-1.5 text-[13px] text-fg-muted leading-snug">{t.tagline}</p>
+              <p class="mt-3 text-xs text-fg-subtle leading-relaxed">{t.bio}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    {/* Contact CTA — auto-updates to reflect whichever manager is currently featured. */}
+    <div class="mt-8 md:mt-10 text-center reveal-up">
+      <a
+        data-team-cta
+        href="/book/index.html"
+        class="inline-flex items-center gap-2 px-7 py-3.5 rounded-pill bg-brand text-white font-bold shadow-card hover:shadow-card-hover hover:-translate-y-0.5 active:translate-y-0 active:scale-95 transition duration-200"
+      >
+        <span>Contact</span>
+        <strong data-cta-name>your center manager</strong>
+        <span class="hidden sm:inline opacity-80 font-medium">at</span>
+        <span data-cta-campus class="hidden sm:inline">your nearest center</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Hide horizontal scrollbar visually but keep scroll behaviour */
+  .team-track {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .team-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* === Card flip on hover (md+ only) ===
+     Default state: full-bleed photo with name + tagline overlaid on a gradient.
+     Hover state:   white panel revealing campus chip + name + tagline + bio.
+     Mobile (<md):  photo on top, white panel sits below with full info (no flip). */
+  @media (min-width: 768px) {
+    .team-card {
+      aspect-ratio: 3 / 4;
+      background: var(--color-bg);
+    }
+    .team-image-layer,
+    .team-hover-layer {
+      position: absolute;
+      inset: 0;
+      transition: opacity 400ms var(--ease-brand);
+    }
+    .team-image-layer .team-image-photo {
+      aspect-ratio: auto;
+      height: 100%;
+    }
+    .team-hover-layer {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .team-card:hover .team-image-layer,
+    .team-card:focus-within .team-image-layer {
+      opacity: 0;
+    }
+    .team-card:hover .team-hover-layer,
+    .team-card:focus-within .team-hover-layer {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+  /* Mobile: hide the image overlay and gradient; the text panel below carries
+     name/tagline/bio so info isn't duplicated. */
+  @media (max-width: 767px) {
+    .team-image-overlay,
+    .team-image-gradient,
+    .team-hover-campus {
+      display: none;
+    }
+  }
+
+  /* "Your Center" badge — hidden by default, only revealed on the home-campus card */
+  .selected-badge {
+    display: none;
+  }
+  .team-card[data-home="true"] .selected-badge {
+    display: inline-flex;
+  }
+
+  /* On lg only: hide cards outside the 5-card window (controlled by JS via data attr) */
+  @media (min-width: 1024px) {
+    .team-card[data-hidden-on-lg="true"] {
+      display: none;
+    }
+  }
+
+  /* === Featured (centered) state — applied to whichever card is in the middle slot.
+        Defaults to the home-campus card; changes when the user clicks another card. === */
+  .team-card[data-selected="true"] {
+    outline: 3px solid var(--color-brand);
+    outline-offset: -3px;
+    transform: translateY(-6px);
+    box-shadow: 0 16px 36px -10px rgba(224, 38, 40, 0.42);
+  }
+  /* Subtle glow ring around the featured card */
+  .team-card[data-selected="true"]::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 22px;
+    background: radial-gradient(closest-side, rgba(224, 38, 40, 0.18), transparent 70%);
+    z-index: -1;
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  const track = document.querySelector<HTMLDivElement>('[data-team-track]');
+  const prev = document.querySelector<HTMLButtonElement>('[data-team-prev]');
+  const next = document.querySelector<HTMLButtonElement>('[data-team-next]');
+  const cta = document.querySelector<HTMLAnchorElement>('[data-team-cta]');
+  const ctaName = cta?.querySelector<HTMLElement>('[data-cta-name]') ?? null;
+  const ctaCampus = cta?.querySelector<HTMLElement>('[data-cta-campus]') ?? null;
+
+  // Snapshot the original DOM order so rotations are always relative to it,
+  // not to the previously rotated state.
+  const originalCards: HTMLElement[] = track
+    ? Array.from(track.querySelectorAll<HTMLElement>('[data-team-card]'))
+    : [];
+
+  // Arrows shift the featured teacher by ±1 in the original order (wrap-around).
+  // Same behavior on every breakpoint: lg rotates the 5-card window; below lg the
+  // carousel auto-scrolls so the new featured card is centered.
+  function shiftFeatured(delta: number) {
+    if (originalCards.length === 0) return;
+    const current = featuredSlug
+      ? originalCards.findIndex((c) => c.dataset.campusSlug === featuredSlug)
+      : 0;
+    const total = originalCards.length;
+    const nextIdx = ((current === -1 ? 0 : current) + delta + total) % total;
+    featuredSlug = originalCards[nextIdx].dataset.campusSlug ?? null;
+    render('smooth');
+  }
+
+  prev?.addEventListener('click', () => shiftFeatured(-1));
+  next?.addEventListener('click', () => shiftFeatured(1));
+
+  // Two independent pieces of state:
+  //   homeSlug     — the user's actual learning center (from localStorage). Controls
+  //                  the persistent "Your Center" badge. Changes only when the map
+  //                  drawer or another tab updates `localStorage.selectedCampus`.
+  //   featuredSlug — which card is currently rotated to the middle slot. Defaults
+  //                  to homeSlug; changes when the user clicks another card.
+  let homeSlug: string | null = null;
+  let featuredSlug: string | null = null;
+
+  function readHomeSlug(): string | null {
+    try {
+      const raw = localStorage.getItem('selectedCampus');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.slug === 'string') return parsed.slug;
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  /**
+   * Reorder the 8 cards so featuredSlug sits at index 2 (the visible middle slot
+   * on lg, the centered position in the carousel below lg). Mark home + featured.
+   */
+  function render(behavior: ScrollBehavior = 'auto') {
+    if (!track || originalCards.length === 0) return;
+
+    // Reset every card's transient state
+    originalCards.forEach((c) => {
+      c.removeAttribute('data-selected');
+      c.removeAttribute('data-home');
+      c.removeAttribute('data-hidden-on-lg');
+    });
+
+    // Tag the home card so the badge is shown
+    if (homeSlug) {
+      const home = originalCards.find((c) => c.dataset.campusSlug === homeSlug);
+      if (home) home.setAttribute('data-home', 'true');
+    }
+
+    // Compute display order — rotate so featured sits at index 2
+    let displayOrder = originalCards.slice();
+    const middleIdx = 2;
+    if (featuredSlug) {
+      const idx = originalCards.findIndex(
+        (c) => c.dataset.campusSlug === featuredSlug
+      );
+      if (idx !== -1) {
+        const total = originalCards.length;
+        const shift = (idx - middleIdx + total) % total;
+        displayOrder = [
+          ...originalCards.slice(shift),
+          ...originalCards.slice(0, shift),
+        ];
+        displayOrder[middleIdx].setAttribute('data-selected', 'true');
+      }
+    }
+
+    // Move DOM nodes to match displayOrder
+    displayOrder.forEach((c) => track.appendChild(c));
+
+    // On lg, only the first 5 cards are visible — hide the rest
+    displayOrder.slice(5).forEach((c) =>
+      c.setAttribute('data-hidden-on-lg', 'true')
+    );
+
+    // Below lg (carousel mode): scroll the featured card into the viewport center
+    const target =
+      displayOrder.find((c) => c.hasAttribute('data-selected')) ||
+      displayOrder[0];
+    if (target) {
+      const offset =
+        target.offsetLeft -
+        (track.clientWidth - target.offsetWidth) / 2;
+      track.scrollTo({ left: Math.max(0, offset), behavior });
+
+      // Sync the contact-CTA with whichever manager is featured
+      if (cta) {
+        const slug = target.dataset.campusSlug ?? '';
+        const name = target.dataset.teacherName ?? '';
+        const campus = target.dataset.campusName ?? '';
+        if (ctaName) ctaName.textContent = name;
+        if (ctaCampus) ctaCampus.textContent = campus;
+        cta.href = `/book/index.html?campus=${encodeURIComponent(slug)}`;
+        cta.setAttribute(
+          'aria-label',
+          name && campus ? `Contact ${name} at ${campus}` : 'Contact your center manager'
+        );
+      }
+    }
+  }
+
+  // Initial render — instant, no animation flash
+  homeSlug = readHomeSlug();
+  featuredSlug = homeSlug;
+  render('auto');
+
+  // Same-tab updates from the map drawer — home changes, re-feature it
+  document.addEventListener('campus:selected', () => {
+    homeSlug = readHomeSlug();
+    featuredSlug = homeSlug;
+    render('smooth');
+  });
+
+  // Cross-tab updates
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'selectedCampus') {
+      homeSlug = readHomeSlug();
+      featuredSlug = homeSlug;
+      render('smooth');
+    }
+  });
+</script>

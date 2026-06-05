@@ -1,0 +1,179 @@
+---
+const cards = [
+  {
+    image: '/assets/illustrations/painpoint/1-evaluationnew.png',
+    alt: 'Diagnostic and lesson report mockups',
+    headline: 'Map Out Where They Stand Before Choosing Where to Go',
+    reality:
+      'Standard classrooms force kids ahead before mastery — or hold them back when they\'re ready to fly.',
+    strategy:
+      'Our adaptive diagnostic maps out exactly what\'s mastered, shaky, or missing. From that baseline, we build a tailored roadmap to close gaps or accelerate ahead. We don\'t infer. We measure.',
+  },
+  {
+    image: '/assets/illustrations/painpoint/2-zpn.png',
+    alt: 'Zone of proximal development illustration',
+    headline: 'Target the "ZPD" for Unshakable Confidence',
+    reality:
+      'When learning is too easy, students drift; when too hard, they shut down.',
+    strategy:
+      'Powered by advanced algorithms, every session is custom-calibrated based on prior performance to target the student\'s Zone of Proximal Development (ZPD) — the narrow band that stretches their potential while remaining fully within reach.',
+  },
+  {
+    image: '/assets/illustrations/painpoint/pain-reports.jpg',
+    alt: 'Color-coded printed progress report being reviewed',
+    headline: 'When Progress Becomes the Reward',
+    reality:
+      'Hours of studying, with no way to tell if any of it is actually working.',
+    strategy:
+      'After every session, a color-coded, printed report is placed in their hands — every concept marked "Excellent," "Good," or "Needs Review." Combined with monthly progress summaries, progress is no longer a vague feeling. It\'s a traceable record they can hold, point to, and build on.',
+  },
+  {
+    image: '/assets/illustrations/painpoint/4-Iwanttonew.png',
+    alt: 'Gamified session-clear progress screen with rewards',
+    headline: 'From "I Have To" to "I Want To"',
+    reality:
+      'Distant academic goals can feel like a mountain too tall to climb, draining curiosity and intrinsic drive.',
+    strategy:
+      'We break learning into bite-sized milestones. Clearing one triggers immediate reinforcement and unlocks the next — turning study into a momentum of small, satisfying wins until curiosity quietly returns, and intrinsic drive takes over.',
+  },
+];
+---
+
+<section id="why" class="bg-bg-pale">
+  <div class="mx-auto max-w-[1240px] px-6 py-10 md:py-14">
+    {/* Section heading */}
+    <div class="text-center mx-auto reveal-up">
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-fg leading-[1.15] tracking-tight text-balance">
+        Every Parent's Concern Is Where We Start.
+      </h2>
+      <p class="mt-3 max-w-3xl mx-auto text-base md:text-lg text-fg-subtle leading-relaxed">
+        An adaptive system, a focused learning space, and expert support — built around your family's biggest educational concerns.
+      </p>
+    </div>
+
+    {/* 2x2 flip-on-hover grid.
+        Default: image fills the card with the headline overlaid at the bottom.
+        Hover (md+): image fades out, a white panel reveals reality + strategy.
+        Mobile (<md): no hover; image stacks above the always-visible text panel. */}
+    <div class="mt-10 md:mt-12 grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+      {cards.map((card, i) => (
+        <article class="pain-card group relative overflow-hidden rounded-2xl shadow-card">
+          {/* Image layer — default. Full-bleed photo with title + reality overlaid at the bottom. */}
+          <div class="pain-image-layer relative">
+            <div class="pain-image-photo aspect-[16/9]">
+              <img
+                src={card.image}
+                alt={card.alt}
+                loading="lazy"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            {/* Gradient for text readability — md+ only (mobile shows text below) */}
+            <div
+              aria-hidden="true"
+              class="pain-image-gradient absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-black/85 via-black/45 to-transparent"
+            ></div>
+            <span class="absolute top-4 left-4 inline-flex items-center gap-2 px-2.5 py-1 rounded-pill bg-white/95 backdrop-blur text-brand text-[10px] font-bold uppercase tracking-[0.22em] shadow-md">
+              <span class="tabular-nums">0{i + 1}</span>
+              <span class="w-3 h-px bg-brand"></span>
+              <span>04</span>
+            </span>
+            {/* Title + reality overlay (md+ only) */}
+            <div class="pain-image-overlay absolute left-6 right-6 bottom-6">
+              <h3 class="text-white text-[20px] lg:text-[22px] font-extrabold leading-[1.18] tracking-tight text-balance drop-shadow">
+                {card.headline}
+              </h3>
+              <p class="mt-2.5 text-white/90 text-[13px] lg:text-[14px] leading-snug">
+                {card.reality}
+              </p>
+            </div>
+          </div>
+
+          {/* Hover/text layer — white panel with title + strategy. md+: revealed on hover.
+              Mobile: shown below the image as the always-visible content panel. */}
+          <div class="pain-hover-layer bg-bg p-6 md:p-7 flex flex-col">
+            {/* Mobile-only title (md+ shows title in image overlay; hover layer reuses it) */}
+            <h3 class="md:hidden text-fg text-[18px] font-extrabold leading-[1.2] tracking-tight text-balance">
+              {card.headline}
+            </h3>
+            {/* Mobile-only reality (md+ has it on the image overlay) */}
+            <p class="md:hidden mt-3 text-[10px] font-bold uppercase tracking-[0.22em] text-fg-muted">
+              The Reality
+            </p>
+            <p class="md:hidden mt-1.5 text-[14px] leading-relaxed text-fg-muted">
+              {card.reality}
+            </p>
+            {/* md+ shows title here too so it's continuous when the layer fades in */}
+            <h3 class="hidden md:block text-fg text-[20px] lg:text-[22px] font-extrabold leading-[1.18] tracking-tight text-balance">
+              {card.headline}
+            </h3>
+            <p class="md:mt-4 mt-4 text-[10px] font-bold uppercase tracking-[0.22em] text-brand">
+              Our Approach
+            </p>
+            <p class="mt-1.5 text-[14px] md:text-[15px] leading-relaxed text-fg">
+              {card.strategy}
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    {/* CTA */}
+    <div class="reveal-up mt-10 md:mt-12 text-center">
+      <a
+        href="/book/index.html"
+        class="inline-flex items-center px-8 py-3.5 rounded-pill bg-brand text-white font-bold shadow-card hover:shadow-card-hover hover:-translate-y-0.5 active:translate-y-0 active:scale-95 transition duration-200"
+      >
+        Schedule an Evaluation
+      </a>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  /* === Pain card flip on hover (md+ only) ===
+     Default state: full-bleed image with title + reality overlaid on a gradient.
+     Hover state:   white panel revealing title + strategy ("Our Approach").
+     Mobile (<md):  image shows on top, white panel sits below with full content
+                    (no flip — stacked layout keeps everything readable). */
+  @media (min-width: 768px) {
+    .pain-card {
+      aspect-ratio: 16 / 9;
+    }
+    .pain-image-layer,
+    .pain-hover-layer {
+      position: absolute;
+      inset: 0;
+      transition: opacity 400ms var(--ease-brand);
+    }
+    .pain-image-layer .pain-image-photo {
+      aspect-ratio: auto;
+      height: 100%;
+    }
+    .pain-image-layer .pain-image-photo img {
+      height: 100%;
+    }
+    .pain-hover-layer {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .pain-card:hover .pain-image-layer,
+    .pain-card:focus-within .pain-image-layer {
+      opacity: 0;
+    }
+    .pain-card:hover .pain-hover-layer,
+    .pain-card:focus-within .pain-hover-layer {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  /* Mobile: hide the image overlay (title+reality) since the panel below already
+     shows them, and hide the gradient. */
+  @media (max-width: 767px) {
+    .pain-image-overlay,
+    .pain-image-gradient {
+      display: none;
+    }
+  }
+</style>

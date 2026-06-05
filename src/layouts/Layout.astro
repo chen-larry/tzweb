@@ -58,7 +58,9 @@ const {
     <script is:inline src="/book/map-drawer.js"></script>
     <script is:inline>
       document.addEventListener('DOMContentLoaded', () => {
-        if (typeof initMapDrawer === 'function') initMapDrawer();
+        if (typeof initMapDrawer === 'function' && !document.getElementById('mapOverlay')) {
+          initMapDrawer();
+        }
       });
     </script>
   </head>
