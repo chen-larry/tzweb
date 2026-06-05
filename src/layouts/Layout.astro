@@ -1,0 +1,126 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  canonical?: string;
+}
+
+const {
+  title = 'Think Zone Learning Center',
+  description = 'Personalized in-person math instruction for grades K-8.',
+  ogImage = 'https://pa-s3-prod.s3.us-west-2.amazonaws.com/BetterMe/thinkzone_logo.webp',
+  canonical = Astro.url.href,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://download-pa-s3.thethinkacademy.com" crossorigin />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="https://download-pa-s3.thethinkacademy.com/static-pa/static/fonts/roboto/Roboto-Flex.woff2"
+      crossorigin
+    />
+
+    <title>{title}</title>
+
+    {/* Map-drawer dependencies (used by the global "Find a Campus" button) */}
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      crossorigin=""
+    />
+    <script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script is:inline src="/book/map-drawer.js"></script>
+    <script is:inline>
+      document.addEventListener('DOMContentLoaded', () => {
+        if (typeof initMapDrawer === 'function') initMapDrawer();
+      });
+    </script>
+  </head>
+  <body>
+    <slot />
+
+    <script>
+      // Scroll-reveal: add .is-revealed when element enters the viewport.
+      const revealSelector =
+        '.reveal, .reveal-up, .reveal-left, .reveal-right, .reveal-scale';
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
+      );
+      const reveals = document.querySelectorAll(revealSelector);
+      reveals.forEach((el) => observer.observe(el));
+      // No timeout fallback here — animations should fire only when the user
+      // actually scrolls each module into view. Tooling that needs all elements
+      // visible (Playwright fullPage screenshots, print, etc.) should call
+      //   document.querySelectorAll('.reveal,.reveal-up,.reveal-left,.reveal-right,.reveal-scale')
+      //     .forEach(el => el.classList.add('is-revealed'))
+      // before capturing.
+
+      // Number count-up: any element with [data-counter="<number>"] animates
+      // from 0 to that number over ~1.2s when it enters the viewport.
+      // Optional [data-counter-suffix] appends a string (e.g. "%").
+      function animateCount(el) {
+        const target = parseFloat(el.dataset.counter);
+        if (isNaN(target)) return;
+        const suffix = el.dataset.counterSuffix || '';
+        const duration = 1200;
+        const startTime = performance.now();
+        function tick(now) {
+          const t = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - t, 3); // easeOutCubic
+          const current = Math.round(target * eased);
+          el.textContent = current + suffix;
+          if (t < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+      const counterObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              animateCount(entry.target);
+              counterObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.5 }
+      );
+      document
+        .querySelectorAll('[data-counter]')
+        .forEach((el) => counterObserver.observe(el));
+    </script>
+  </body>
+</html>

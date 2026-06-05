@@ -1,0 +1,39 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/sections/Header.astro';
+import MathHero from '../components/sections/Math1Hero.astro';
+import MathKnowledgeSystem from '../components/sections/Math2KnowledgeSystem.astro';
+import MathServices from '../components/sections/MathServices.astro';
+import MathPhilosophy from '../components/sections/Math4Philosophy.astro';
+import MathPricing from '../components/sections/Math6Pricing.astro';
+import MathGettingStarted from '../components/sections/Math7GettingStarted.astro';
+import CTACallout from '../components/sections/CTACallout.astro';
+import Footer from '../components/sections/Footer.astro';
+import MapDrawer from '../components/MapDrawer.astro';
+---
+
+<Layout
+  title="Math Program - Think Zone Learning Center"
+  description="Personalized AI-powered math instruction for K-8 students. Adaptive diagnostics, individualized lessons, transparent progress tracking."
+>
+  <Header />
+  <main>
+    <section id="hero">
+      <MathHero />
+    </section>
+    <section id="services">
+      <MathServices />
+    </section>
+    <section id="philosophy">
+      <MathPhilosophy />
+    </section>
+    <section id="knowledge-system">
+      <MathKnowledgeSystem />
+    </section>
+    <MathPricing />
+    <MathGettingStarted />
+    <CTACallout />
+  </main>
+  <Footer />
+  <MapDrawer />
+</Layout>

@@ -1,0 +1,39 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/sections/Header.astro';
+import EnglishHero from '../components/sections/EnglishHero.astro';
+import EnglishHowWorks from '../components/sections/EnglishHowWorks.astro';
+import EnglishPhilosophy from '../components/sections/EnglishPhilosophy.astro';
+import EnglishKnowledgeSystem from '../components/sections/EnglishKnowledgeSystem.astro';
+import EnglishPricing from '../components/sections/EnglishPricing.astro';
+import EnglishGettingStarted from '../components/sections/EnglishGettingStarted.astro';
+import CTACallout from '../components/sections/CTACallout.astro';
+import Footer from '../components/sections/Footer.astro';
+import MapDrawer from '../components/MapDrawer.astro';
+---
+
+<Layout
+  title="English Program - Think Zone Learning Center"
+  description="Personalized reading and writing program grounded in Lexile assessment. Building critical reading comprehension and structured writing skills with our complete text-oriented ecosystem."
+>
+  <Header />
+  <main>
+    <section id="hero">
+      <EnglishHero />
+    </section>
+    <section id="howworks">
+      <EnglishHowWorks />
+    </section>
+    <section id="philosophy">
+      <EnglishPhilosophy />
+    </section>
+    <section id="knowledge-system">
+      <EnglishKnowledgeSystem />
+    </section>
+    <EnglishPricing />
+    <EnglishGettingStarted />
+    <CTACallout />
+  </main>
+  <Footer />
+  <MapDrawer />
+</Layout>

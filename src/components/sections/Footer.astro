@@ -1,0 +1,51 @@
+---
+const cols = [
+  {
+    heading: 'Programs',
+    items: ['Personalized Math', 'Summer Camps', '1 on 1', 'Online'],
+  },
+  {
+    heading: 'Campuses',
+    items: ['Cupertino', 'Sunnyvale', 'Milpitas', 'Fremont', 'Millbrae'],
+  },
+  {
+    heading: 'Company',
+    items: ['About', 'Careers', 'Contact', 'Privacy'],
+  },
+];
+---
+
+<footer class="bg-bg-pale border-t border-border">
+  <div class="mx-auto max-w-[1240px] px-6 py-14 grid grid-cols-2 md:grid-cols-4 gap-10 text-sm">
+    <div class="col-span-2 md:col-span-1">
+      <img src="/assets/logo/main.svg" alt="Think Zone" width="171" height="32" class="h-8 w-auto" />
+      <p class="mt-4 text-fg-muted leading-relaxed max-w-[18rem]">
+        In-person personalized math instruction for grades K-8 across the Bay Area.
+      </p>
+    </div>
+
+    {cols.map((col) => (
+      <nav>
+        <h4 class="font-bold text-fg">{col.heading}</h4>
+        <ul class="mt-3 space-y-2">
+          {col.items.map((item) => (
+            <li>
+              <a href="#" class="text-fg-muted hover:text-brand transition">{item}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    ))}
+  </div>
+
+  <div class="border-t border-border">
+    <div class="mx-auto max-w-[1240px] px-6 py-5 flex flex-col sm:flex-row gap-2 sm:gap-0 items-center justify-between text-xs text-fg-muted">
+      <span>© 2026 Think Zone. All rights reserved.</span>
+      <div class="flex gap-5">
+        <a href="#" class="hover:text-fg transition">Terms</a>
+        <a href="#" class="hover:text-fg transition">Privacy</a>
+        <a href="#" class="hover:text-fg transition">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,48 @@
+---
+// Module 1.5: The Pain Points - Is Traditional Math Tutoring Failing Your Family?
+
+const painPoints = [
+  {
+    icon: '😭',
+    title: 'The Nightly Homework Battles',
+    desc: 'Crying over mindless, repetitive worksheets that kill their love for math.'
+  },
+  {
+    icon: '💸',
+    title: 'Wasted Time & Money',
+    desc: 'Paying for your child to practice concepts they mastered months ago just to follow a rigid "curriculum."'
+  },
+  {
+    icon: '🎭',
+    title: 'The "Black Box" of Progress',
+    desc: 'Having no real idea if they are actually improving, or just memorizing formulas to pass the next test.'
+  }
+];
+---
+
+<section class="relative bg-white py-16 md:py-24 border-t border-brand/5">
+  <div class="mx-auto max-w-[1240px] px-6">
+    <div class="mb-16 text-center">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-fg">
+        Is Traditional Math Tutoring Failing Your Family?
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto mb-16">
+      {painPoints.map((point) => (
+        <div class="bg-gradient-to-br from-red-50 to-red-25 border-2 border-red-200 rounded-2xl p-8 hover:shadow-lg transition-all duration-300">
+          <div class="text-5xl mb-4">{point.icon}</div>
+          <h3 class="text-xl font-bold text-fg mb-3">{point.title}</h3>
+          <p class="text-fg-muted leading-relaxed">{point.desc}</p>
+        </div>
+      ))}
+    </div>
+
+    {/* Transition */}
+    <div class="bg-gradient-to-r from-brand/5 to-transparent rounded-2xl border-l-4 border-brand p-8 text-center max-w-3xl mx-auto">
+      <p class="text-lg text-fg font-semibold">
+        See how Think Zone does it differently.
+      </p>
+    </div>
+  </div>
+</section>

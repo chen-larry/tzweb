@@ -1,0 +1,204 @@
+---
+const programs = [
+  {
+    name: 'Math',
+    grades: 'K – G8',
+    tagline: 'Where every child masters math, one step at a time.',
+    bullets: [
+      "Adaptive lessons calibrated to your child's real level",
+      'Real-time AI grading at 99% accuracy',
+      'Aligned with state standards & iReady benchmarks',
+    ],
+    image: '/assets/illustrations/Program/math.png',
+    bg: 'bg-gradient-to-br from-brand-pale via-bg to-warn-soft/60',
+    chipBg: 'bg-brand text-white',
+    href: '/book/index.html',
+    learnMore: '/math',
+  },
+  {
+    name: 'ELA',
+    grades: 'K – G5',
+    tagline: 'Reading & writing skills that grow with confidence.',
+    bullets: [
+      'Personalized reading plans by grade level',
+      'Vocabulary, comprehension, & writing fluency',
+      'Aligned with K–5 ELA Common Core standards',
+    ],
+    image: '/assets/illustrations/Program/ELA.png',
+    bg: 'bg-gradient-to-br from-info-soft via-bg to-bg-pale',
+    chipBg: 'bg-info text-white',
+    href: '/book/index.html',
+    learnMore: '/english',
+  },
+  {
+    name: 'Summer Camp',
+    grades: 'G1 – G6',
+    tagline: 'Six weeks to keep skills sharp through the summer.',
+    bullets: [
+      'Daily math practice plus enrichment activities',
+      'Small-group format for personal attention',
+      'Morning sessions across all Bay Area campuses',
+    ],
+    image: '/assets/illustrations/Program/summercamp.png',
+    bg: 'bg-gradient-to-br from-warn-soft via-bg to-warn/25',
+    chipBg: 'bg-warn text-fg',
+    href: '/book/index.html',
+    learnMore: '/summercamp',
+  },
+];
+---
+
+<section id="programs" class="bg-bg">
+  <div class="mx-auto max-w-[1240px] px-6 py-20 md:py-28">
+    <div class="text-center max-w-3xl mx-auto reveal-up">
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-fg leading-[1.15] tracking-tight">
+        K–G8 Math & ELA Programs<br class="hidden md:block" />
+        <span class="md:inline"> built in our </span>
+        <span class="text-brand">Learning Centers</span>
+      </h2>
+    </div>
+
+    <div class="mt-12 md:mt-16 reveal-up flex flex-col md:flex-row gap-4 md:items-stretch">
+      {programs.map((p) => (
+        <div
+          data-program-card
+          class:list={[
+            'program-card group relative cursor-pointer overflow-hidden rounded-3xl shadow-[0_8px_24px_-12px_rgba(0,0,0,0.12)] hover:shadow-[0_16px_40px_-12px_rgba(0,0,0,0.18)]',
+            p.bg,
+          ]}
+          role="button"
+          tabindex="0"
+        >
+          <div class="relative h-full min-h-[460px] md:min-h-[500px] p-7 md:p-8 flex flex-col">
+            {/* Top — name + grade chip */}
+            <div class="flex items-start justify-between gap-3 relative z-10">
+              <h3 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-fg tracking-tight leading-[1.05]">
+                {p.name}
+              </h3>
+              <span class={`px-3 py-1 rounded-pill text-[11px] font-bold uppercase tracking-wider whitespace-nowrap shrink-0 mt-2 ${p.chipBg}`}>
+                {p.grades}
+              </span>
+            </div>
+
+            {/* Tagline — hover only on desktop */}
+            <p class="program-tagline text-fg-subtle leading-snug max-w-md text-base relative z-10">
+              {p.tagline}
+            </p>
+
+            {/* Bullets — always visible */}
+            <ul class="mt-5 space-y-2.5 relative z-10">
+              {p.bullets.map((b, bi) => (
+                <li class="flex gap-3 text-fg leading-snug max-w-md">
+                  <span class="shrink-0 w-7 h-7 rounded-full bg-info text-white font-bold grid place-items-center text-sm tabular-nums">
+                    {bi + 1}
+                  </span>
+                  <span class="pt-0.5 text-sm md:text-base">{b}</span>
+                </li>
+              ))}
+            </ul>
+
+            {/* Actions — hover only on desktop */}
+            <div class="program-actions flex flex-col sm:flex-row gap-3 relative z-10">
+              <a
+                href={p.href}
+                class="inline-flex items-center justify-center px-5 py-2.5 rounded-pill bg-brand text-white font-bold text-sm shadow-card hover:shadow-card-hover hover:-translate-y-0.5 active:scale-95 transition duration-200"
+              >
+                Schedule an Evaluation
+              </a>
+              <a
+                href={p.learnMore}
+                class="inline-flex items-center justify-center px-5 py-2.5 rounded-pill bg-white text-fg font-bold text-sm border border-border hover:bg-bg-pale transition"
+              >
+                Learn More
+              </a>
+            </div>
+
+            {/* Decorative bottom-right illustration */}
+            <img
+              src={p.image}
+              alt=""
+              class="program-image pointer-events-none absolute bottom-0 right-0 w-3/4 max-w-[260px] h-auto object-contain"
+            />
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .program-card {
+    transition: flex 500ms var(--ease-brand),
+                box-shadow 300ms var(--ease-brand);
+  }
+
+  /* Mobile: every card shows tagline + actions natively (default visible) */
+
+  @media (min-width: 768px) {
+    .program-card {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+    .program-card:hover,
+    .program-card.is-active {
+      flex: 1.8 1 0;
+    }
+
+    /* Hide tagline + actions by default; reveal on hover */
+    .program-tagline,
+    .program-actions {
+      opacity: 0;
+      max-height: 0;
+      margin: 0;
+      overflow: hidden;
+      transition: opacity 300ms var(--ease-brand),
+                  max-height 400ms var(--ease-brand),
+                  margin 300ms var(--ease-brand);
+    }
+    .program-card:hover .program-tagline,
+    .program-card.is-active .program-tagline {
+      opacity: 1;
+      max-height: 5rem;
+      margin-top: 0.75rem;
+    }
+    .program-card:hover .program-actions,
+    .program-card.is-active .program-actions {
+      opacity: 1;
+      max-height: 4rem;
+      margin-top: 1.25rem;
+    }
+  }
+
+  /* Mobile/native sizing for the inline tagline + actions */
+  @media (max-width: 767px) {
+    .program-tagline {
+      margin-top: 0.75rem;
+    }
+    .program-actions {
+      margin-top: 1.25rem;
+    }
+  }
+</style>
+
+<script>
+  // Touch / keyboard fallback: tap a card to lock it open (since :hover
+  // is unreliable on touch devices and keyboard focus). Tapping again
+  // closes it.
+  const cards = document.querySelectorAll<HTMLElement>('[data-program-card]');
+
+  cards.forEach((card) => {
+    card.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement;
+      if (target.closest('a')) return;
+      const willOpen = !card.classList.contains('is-active');
+      cards.forEach((c) => c.classList.remove('is-active'));
+      if (willOpen) card.classList.add('is-active');
+    });
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        card.click();
+      }
+    });
+  });
+</script>

@@ -1,0 +1,81 @@
+---
+const steps = [
+  {
+    title: 'Free Diagnostic',
+    body:
+      'Your child takes a 15-minute online adaptive assessment that maps their true level — not their grade label.',
+    note: '15 minutes · online or on-site',
+  },
+  {
+    title: 'Personalized Plan',
+    body:
+      "We sit down with you to walk through the diagnostic results and design a learning plan tailored to your child's strengths and gaps.",
+    note: 'Same-day consultation',
+  },
+  {
+    title: 'Flexible Scheduling',
+    body:
+      "Pick the days and times that fit your family. The adaptive system means progress doesn't depend on session count alone.",
+    note: 'Reschedule anytime',
+  },
+  {
+    title: 'Easy Enrollment',
+    body:
+      'No long contracts. Pay month-to-month and adjust as your child grows.',
+    note: 'Month-to-month, no lock-in',
+  },
+];
+---
+
+<section id="how" class="bg-bg">
+  <div class="mx-auto max-w-[1240px] px-6 py-20 md:py-28">
+    <div class="text-center max-w-2xl mx-auto reveal-up">
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-fg leading-[1.15] tracking-tight">
+        From first call to first lesson — in 4 simple steps
+      </h2>
+    </div>
+
+    <ol class="mt-12 md:mt-16 relative grid md:grid-cols-4 gap-8 md:gap-5">
+      {/* Connecting line — desktop only */}
+      <div
+        class="hidden md:block absolute top-7 left-[12.5%] right-[12.5%] h-px bg-gradient-to-r from-brand/0 via-brand/30 to-brand/0"
+        aria-hidden="true"
+      ></div>
+
+      {steps.map((step, i) => (
+        <li
+          class="reveal-up relative flex flex-col"
+          style={`transition-delay: ${i * 150}ms;`}
+        >
+          <div class="flex items-center gap-3 md:block">
+            {/* Step circle */}
+            <div class="relative inline-flex items-center justify-center w-14 h-14 rounded-full bg-brand text-white text-xl font-extrabold tabular-nums shadow-[0_4px_12px_-2px_rgba(224,38,40,0.3)]">
+              {i + 1}
+            </div>
+
+            {/* Mobile: title next to circle */}
+            <h3 class="md:hidden text-lg font-bold text-fg">{step.title}</h3>
+          </div>
+
+          <h3 class="hidden md:block mt-5 text-lg lg:text-xl font-bold text-fg">
+            {step.title}
+          </h3>
+          <p class="mt-2 md:mt-3 text-fg-subtle leading-relaxed">{step.body}</p>
+          <div class="mt-3 inline-flex items-center gap-1.5 text-xs text-fg-muted">
+            <span class="w-1 h-1 rounded-full bg-fg-muted"></span>
+            {step.note}
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="mt-14 md:mt-16 text-center reveal">
+      <a
+        href="/book/index.html"
+        class="inline-flex items-center px-8 py-4 rounded-pill bg-brand text-white font-bold shadow-card hover:shadow-card-hover hover:-translate-y-0.5 active:translate-y-0 active:scale-95 transition duration-200"
+      >
+        Schedule an Evaluation
+      </a>
+    </div>
+  </div>
+</section>

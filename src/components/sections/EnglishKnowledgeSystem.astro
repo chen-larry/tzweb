@@ -1,0 +1,73 @@
+---
+// ELA Knowledge System - Learning Pathway (简洁表格设计)
+
+const pathway = [
+  { grade: 'GK', stage: 'Emergent', lexile: 'BR70-160L', ability: 'Picture support, repetitive patterns', tier1: 2500, tier2: 200, tier3: 100 },
+  { grade: 'G1', stage: 'Early to Transitional', lexile: '160L-530L', ability: 'Multi-line text, varied structures', tier1: 4500, tier2: 1000, tier3: 500 },
+  { grade: 'G2', stage: 'Transitional', lexile: '420L-650L', ability: 'Complex structures, picture independence', tier1: 6000, tier2: 2000, tier3: 1000 },
+  { grade: 'G3', stage: 'Fluent', lexile: '520L-820L', ability: 'Chapter books, complex plots', tier1: 7500, tier2: 3000, tier3: 1500 },
+  { grade: 'G4', stage: 'Proficient', lexile: '740L-940L', ability: 'Academic vocabulary, inference', tier1: 8000, tier2: 4500, tier3: 2500 },
+  { grade: 'G5', stage: 'Proficient', lexile: '830L-1010L', ability: 'Complex texts, multiple themes', tier1: 8000, tier2: 6000, tier3: 4000 }
+];
+
+const rows = [
+  { label: 'Grade', key: 'grade', color: 'bg-brand text-white' },
+  { label: 'Reader Stage', key: 'stage', color: 'bg-brand/10' },
+  { label: 'Lexile Level', key: 'lexile', color: 'bg-brand/10' },
+  { label: 'Reading Ability', key: 'ability', color: 'bg-brand/10' },
+  { label: 'Tier 1 Vocab', key: 'tier1', color: 'bg-green-50' },
+  { label: 'Tier 2 Vocab', key: 'tier2', color: 'bg-green-50' },
+  { label: 'Tier 3 Vocab', key: 'tier3', color: 'bg-green-50' }
+];
+---
+
+<section class="relative bg-white py-12 md:py-16 border-t border-brand/5">
+  <div class="mx-auto max-w-[1240px] px-6">
+    {/* 标题 */}
+    <div class="mb-8 text-center">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-fg mb-2">
+        Think Zone ELA Learning Pathway
+      </h2>
+      <p class="text-base text-fg-muted">
+        K-5 Curriculum Overview
+      </p>
+    </div>
+
+    {/* 表格 */}
+    <div class="flex justify-center overflow-x-auto">
+      <div class="w-full" style="max-width: fit-content;">
+        {/* 表头 */}
+        <div class="flex border-b-2 border-brand">
+          <div class="w-32 flex-shrink-0 bg-brand text-white px-4 py-3 font-bold text-sm flex items-center justify-center border-r border-brand/30">
+            Metric
+          </div>
+          {pathway.map((item) => (
+            <div key={item.grade} class="w-28 flex-shrink-0 bg-brand text-white px-3 py-3 font-bold text-center text-sm border-r border-brand/30 flex items-center justify-center">
+              {item.grade}
+            </div>
+          ))}
+        </div>
+
+        {/* 数据行 */}
+        {rows.map((row, idx) => (
+          <div key={row.label} class="flex border-b border-brand/10 hover:bg-brand/5 transition-colors">
+            {/* 左侧标签 */}
+            <div class={`w-32 flex-shrink-0 px-4 py-3 font-semibold text-xs ${row.color} border-r border-brand/10 flex items-center justify-center`}>
+              {row.label}
+            </div>
+
+            {/* 数据单元格 */}
+            {pathway.map((item) => (
+              <div key={`${item.grade}-${row.label}`} class={`w-28 flex-shrink-0 px-3 py-3 text-xs border-r border-brand/10 flex items-center justify-center text-center`}>
+                <span class="line-clamp-2 text-fg-muted">
+                  {String(item[row.key as keyof typeof item])}
+                </span>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+
+  </div>
+</section>

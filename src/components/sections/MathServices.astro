@@ -1,0 +1,105 @@
+---
+// Module 2: The ThinkZone Math System - 7 Core Services (Z-shaped layout)
+
+const services = [
+  {
+    title: 'Evaluation',
+    subtitle: 'Adaptive Diagnostic',
+    desc: 'We precisely assess your child\'s mastery level across K-G8, mapped to 70 precise proficiency levels. By day one\'s end, you\'ll have a printed 4-month math growth roadmap.',
+    image: '/assets/photos/scene/diagnostic-report.png'
+  },
+  {
+    title: 'Learning',
+    subtitle: 'Personalized Instruction',
+    desc: 'Every lesson follows a three-step structure: new concepts → reinforcement → targeted weakness practice. Pace is determined entirely by your child\'s real needs. Never too hard, never too easy.',
+    image: '/assets/photos/scene/math-hero.JPG'
+  },
+  {
+    title: 'Practice',
+    subtitle: 'Paper & Smart Grading',
+    desc: 'Students work on real paper to build deep focus. Pages are scanned and graded in seconds, catching mistakes the exact moment they happen.',
+    image: '/assets/photos/scene/english-practice2.png'
+  },
+  {
+    title: 'Support',
+    subtitle: 'Tutor Guidance & Care',
+    desc: 'When mistakes are caught, our in-center tutors step in immediately. Right guidance and step-by-step support ensure no one stays stuck while building independent learning.',
+    image: '/assets/photos/scene/scene3.JPG'
+  },
+  {
+    title: 'Homework',
+    subtitle: 'Precision Practice Materials',
+    desc: 'Every physical worksheet is generated specifically for that day\'s learning and weak areas. Every page has purpose.',
+    image: '/assets/photos/scene/english-homework.png'
+  },
+  {
+    title: 'Reporting',
+    subtitle: 'Transparent Progress Tracking',
+    desc: 'After each session: digital summary within 30 minutes. Monthly & end-of-term: printed milestone reports with color-coded mastery levels.',
+    image: '/assets/photos/scene/report.png'
+  },
+  {
+    title: 'Adaptive',
+    subtitle: 'Dynamic Path Adjustment',
+    desc: 'Learning paths aren\'t static. Advanced algorithms analyze performance data and recalibrate plans after every lesson. Mastered concepts enter spaced-repetition queues; struggles get targeted strengthening.',
+    image: '/assets/photos/scene/math-hero.JPG'
+  }
+];
+---
+
+<section class="relative bg-white py-12 md:py-16 border-t border-brand/5">
+  <div class="mx-auto max-w-[1240px] px-6">
+    <div class="mb-12 text-center">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-fg mb-3">
+        The ThinkZone Math System
+      </h2>
+      <p class="text-lg text-fg-muted">
+        Seven interconnected services for mastery and independence
+      </p>
+    </div>
+
+    <div class="space-y-3 md:space-y-3">
+      {services.map((service, i) => {
+        const isLeft = i % 2 === 0;
+
+        return (
+          <div class="grid md:grid-cols-2 gap-2 md:gap-3 md:items-center md:ml-8">
+            {/* 文案卡片 - 4:3 */}
+            <div class={`${isLeft ? 'md:order-first' : 'md:order-last'} bg-gradient-to-br from-brand/5 to-transparent rounded-md p-3 border border-brand/10 flex flex-col justify-center max-w-md`} style="aspect-ratio: 4 / 3;">
+              <div class="mb-1.5">
+                <div class="flex items-start gap-1.5">
+                  <div class="w-5 h-5 rounded-full bg-brand text-white flex items-center justify-center flex-shrink-0 font-bold text-[11px] leading-none">
+                    {i + 1}
+                  </div>
+                  <div>
+                    <h3 class="text-base font-bold text-fg leading-tight">{service.title}</h3>
+                    <p class="text-xs text-brand font-semibold mt-0.5">{service.subtitle}</p>
+                  </div>
+                </div>
+              </div>
+              <p class="text-fg-muted leading-relaxed text-sm ml-6">{service.desc}</p>
+            </div>
+
+            {/* 图片 - 4:3 */}
+            <div class={`${isLeft ? 'md:order-last' : 'md:order-first'} hidden md:block max-w-md`}>
+              <div class="relative overflow-hidden rounded-md bg-gray-100 border border-brand/20 w-full" style="aspect-ratio: 4 / 3;">
+                <img
+                  src={service.image}
+                  alt={service.title}
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+
+    {/* 底部 CTA */}
+    <div class="mt-12 text-center">
+      <a href="/book/index.html" class="inline-flex items-center justify-center px-8 py-3 rounded-full bg-brand text-white font-bold shadow-card hover:shadow-card-hover transition">
+        Schedule an Evaluation
+      </a>
+    </div>
+  </div>
+</section>

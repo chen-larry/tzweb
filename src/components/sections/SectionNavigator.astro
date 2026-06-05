@@ -1,0 +1,36 @@
+---
+interface Props {
+  nextSectionId: string;
+}
+
+const { nextSectionId } = Astro.props;
+---
+
+<div class="flex justify-center -my-6 lg:-my-8 relative z-20">
+  <button
+    class="scroll-to-next group w-16 h-16 rounded-full bg-white hover:bg-brand text-brand hover:text-white border-3 border-brand flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-xl hover:shadow-2xl"
+    data-target={nextSectionId}
+    aria-label="Jump to next section"
+  >
+    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+    </svg>
+  </button>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const buttons = document.querySelectorAll('.scroll-to-next');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-target');
+        if (targetId) {
+          const target = document.getElementById(targetId);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    });
+  });
+</script>

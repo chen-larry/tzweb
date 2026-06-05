@@ -1,0 +1,243 @@
+---
+// Module 2.5: Curriculum Overview - 3 Domains Horizontal, Grade Sections Vertical
+
+const domains = [
+  {
+    id: 'algebra',
+    icon: '🔴',
+    title: 'Operations & Algebra',
+    titleCN: '代数与运算',
+    sections: [
+      {
+        id: 'algebra-1',
+        title: 'Grade K - Grade 2',
+        subtitle: 'Building the Foundation',
+        expanded: false,
+        grades: [
+          { grade: 'K', topics: ['Count to 100', 'Add & Subtract within 5', 'Compose and decompose numbers 11-19'] },
+          { grade: '1', topics: ['Add & Subtract within 20', 'Understand Tens & Ones', 'Add within 100', 'Find Unknowns in Equations'] },
+          { grade: '2', topics: ['Add & Subtract within 100', 'Place Value to 1,000', 'Work with Equal Groups'] }
+        ]
+      },
+      {
+        id: 'algebra-2',
+        title: 'Grade 3 - Grade 5',
+        subtitle: 'Developing Strategies',
+        expanded: false,
+        grades: [
+          { grade: '3', topics: ['Multiply & Divide within 100', 'Fractions on Number Line', 'Compare & Find Equivalent Fractions', 'Solve Two-step Problems'] },
+          { grade: '4', topics: ['Multi-digit Multiply & Divide', 'Add & Subtract Fractions', 'Understand Decimals', 'Compare Decimals'] },
+          { grade: '5', topics: ['Add & Subtract Unlike Fractions', 'Multiply & Divide Fractions', 'Decimal Operations', 'Powers of 10'] }
+        ]
+      },
+      {
+        id: 'algebra-3',
+        title: 'Grade 6 - Grade 8',
+        subtitle: 'Abstract Thinking',
+        expanded: true,
+        grades: [
+          { grade: '6', topics: ['Understand Ratios & Rates', 'Divide Fractions by Fractions', 'Add & Subtract Negatives', 'Solve One-step Equations'] },
+          { grade: '7', topics: ['Operate with Rational Numbers', 'Solve Equations px + q = r', 'Analyze Proportions', 'Solve Percent Problems'] },
+          { grade: '8', topics: ['Understand Functions', 'Solve Systems of Equations', 'Work with Roots & Radicals', 'Use Scientific Notation'] }
+        ]
+      }
+    ],
+    habit: 'Abstract Systems & Investigative Persistence'
+  },
+  {
+    id: 'measurement',
+    icon: '🟡',
+    title: 'Measurement & Data',
+    titleCN: '测量与数据',
+    sections: [
+      {
+        id: 'meas-1',
+        title: 'Grade K - Grade 2',
+        subtitle: 'Building the Foundation',
+        expanded: false,
+        grades: [
+          { grade: 'K', topics: ['Compare Size & Weight', 'Sort Objects'] },
+          { grade: '1', topics: ['Tell Time to Hour/Half-hour', 'Measure Length'] },
+          { grade: '2', topics: ['Tell Time to 5 Minutes', 'Solve Money Problems', 'Measure in Inches & cm'] }
+        ]
+      },
+      {
+        id: 'meas-2',
+        title: 'Grade 3 - Grade 5',
+        subtitle: 'Developing Strategies',
+        expanded: false,
+        grades: [
+          { grade: '3', topics: ['Tell Time to the Minute', 'Measure Volume & Mass'] },
+          { grade: '4', topics: ['Convert Measurement Units', 'Solve Distance/Time/Money'] },
+          { grade: '5', topics: ['Convert Units', 'Interpret Line Plots'] }
+        ]
+      },
+      {
+        id: 'meas-3',
+        title: 'Grade 6 - Grade 8',
+        subtitle: 'Abstract Thinking',
+        expanded: false,
+        grades: [
+          { grade: '6', topics: ['Calculate Mean, Median, Range', 'Create Dot Plots & Histograms'] },
+          { grade: '7', topics: ['Use Random Sampling', 'Calculate Probability'] },
+          { grade: '8', topics: ['Analyze Scatter Plots', 'Read Two-way Tables'] }
+        ]
+      }
+    ],
+    habit: 'Structured Data & Analytical Reasoning'
+  },
+  {
+    id: 'geometry',
+    icon: '🟢',
+    title: 'Geometry',
+    titleCN: '几何',
+    sections: [
+      {
+        id: 'geom-1',
+        title: 'Grade K - Grade 2',
+        subtitle: 'Building the Foundation',
+        expanded: false,
+        grades: [
+          { grade: 'K', topics: ['Name basic shapes', 'Describe positions'] },
+          { grade: '1', topics: ['Build 2D & 3D Shapes', 'Halves & Fourths'] },
+          { grade: '2', topics: ['Identify Shapes by Attributes', 'Partition into Equal Parts'] }
+        ]
+      },
+      {
+        id: 'geom-2',
+        title: 'Grade 3 - Grade 5',
+        subtitle: 'Developing Strategies',
+        expanded: false,
+        grades: [
+          { grade: '3', topics: ['Calculate Area & Perimeter', 'Classify Quadrilaterals'] },
+          { grade: '4', topics: ['Measure Angles', 'Classify Triangles & Quadrilaterals'] },
+          { grade: '5', topics: ['Plot on Coordinate Grid', 'Calculate Volume'] }
+        ]
+      },
+      {
+        id: 'geom-3',
+        title: 'Grade 6 - Grade 8',
+        subtitle: 'Abstract Thinking',
+        expanded: false,
+        grades: [
+          { grade: '6', topics: ['Find Area of Polygons', 'Calculate Surface Area & Volume'] },
+          { grade: '7', topics: ['Find Circle Area & Circumference', 'Draw to Scale'] },
+          { grade: '8', topics: ['Apply Pythagorean Theorem', 'Understand Transformations'] }
+        ]
+      }
+    ],
+    habit: 'Spatial Reasoning & Precision'
+  }
+];
+
+const habits = [
+  { stage: 'K - Grade 2', label: 'Standardized Representation & Concrete Modeling', color: 'from-blue-100 to-blue-50' },
+  { stage: 'Grade 3 - 5', label: 'Structural Insight & Critical Strategy', color: 'from-purple-100 to-purple-50' },
+  { stage: 'Grade 6 - 8', label: 'Abstract Systems & Investigative Persistence', color: 'from-pink-100 to-pink-50' }
+];
+---
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggles = document.querySelectorAll('[data-toggle-accordion]');
+    toggles.forEach(toggle => {
+      toggle.addEventListener('click', function() {
+        const sectionId = this.getAttribute('data-toggle-accordion');
+        const content = document.getElementById(sectionId);
+        const isExpanded = content.classList.contains('hidden');
+
+        // Close all other sections in the same domain
+        const domainId = this.getAttribute('data-domain');
+        document.querySelectorAll(`[data-toggle-accordion][data-domain="${domainId}"]`).forEach(btn => {
+          if (btn !== this) {
+            const otherContent = document.getElementById(btn.getAttribute('data-toggle-accordion'));
+            otherContent.classList.add('hidden');
+            btn.querySelector('[data-icon]').textContent = '➕';
+          }
+        });
+
+        // Toggle current section
+        if (isExpanded) {
+          content.classList.remove('hidden');
+          this.querySelector('[data-icon]').textContent = '➖';
+        } else {
+          content.classList.add('hidden');
+          this.querySelector('[data-icon]').textContent = '➕';
+        }
+      });
+    });
+  });
+</script>
+
+<section class="relative bg-white py-16 md:py-24 border-t border-brand/5">
+  <div class="mx-auto max-w-[1240px] px-6">
+    {/* 顶部引导 */}
+    <div class="mb-12 text-center">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-fg mb-3">
+        From Solid Foundations to Advanced Honors
+      </h2>
+      <p class="text-lg text-fg-muted">
+        Complete CCSS-aligned curriculum spanning K through 8th grade
+      </p>
+    </div>
+
+    {/* 三大领域 - 横着排列 */}
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+      {domains.map((domain) => (
+        <div key={domain.id} class="border-2 border-brand/20 rounded-2xl overflow-hidden">
+          {/* 域标题 */}
+          <div class="bg-gradient-to-r from-brand/5 to-transparent p-6 border-b-2 border-brand/10">
+            <h3 class="text-xl font-bold text-fg">{domain.title}</h3>
+          </div>
+
+          {/* 年级折叠面板 - 竖着排列 */}
+          <div class="divide-y divide-brand/10">
+            {domain.sections.map((section) => (
+              <div key={section.id} class="flex flex-col">
+                {/* 折叠按钮 */}
+                <button
+                  data-toggle-accordion={section.id}
+                  data-domain={domain.id}
+                  class="w-full flex items-start gap-3 px-4 py-3 hover:bg-brand/5 transition-colors text-left"
+                >
+                  <span data-icon class="text-lg font-bold text-fg-muted mt-0.5 flex-shrink-0">
+                    {section.expanded ? '➖' : '➕'}
+                  </span>
+                  <div class="flex-1 min-w-0">
+                    <p class="font-semibold text-fg text-sm">{section.title}</p>
+                    <p class="text-xs text-fg-muted">{section.subtitle}</p>
+                  </div>
+                </button>
+
+                {/* 展开内容 */}
+                <div
+                  id={section.id}
+                  class={`px-4 py-4 space-y-3 ${!section.expanded ? 'hidden' : ''}`}
+                >
+                  {section.grades.map((gradeData) => (
+                    <div key={gradeData.grade} class="bg-gradient-to-br from-brand/5 to-transparent rounded-lg p-3">
+                      <p class="font-bold text-fg text-xs mb-2">Grade {gradeData.grade}</p>
+                      <div class="flex flex-wrap gap-1.5">
+                        {gradeData.topics.map((topic, idx) => (
+                          <span key={idx} class="px-2 py-1 bg-white border border-brand/20 rounded text-xs text-fg-muted">
+                            {topic}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* 底部习惯提示 */}
+          <div class="px-4 py-3 bg-gradient-to-r from-brand/5 to-transparent border-t-2 border-brand/10">
+            <p class="text-xs text-fg font-semibold">{domain.habit}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>

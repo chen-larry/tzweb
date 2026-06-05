@@ -1,0 +1,48 @@
+---
+const features = [
+  {
+    title: 'Personalized',
+    body: 'Every child learns through a personalized plan — designed to build steady, confident growth.',
+    bg: 'bg-brand-pale',
+    icon: '✦',
+    iconColor: 'text-brand',
+  },
+  {
+    title: 'Effective',
+    body: 'Real understanding, instant feedback, focused practice. Every session brings measurable progress.',
+    bg: 'bg-bg-soft',
+    icon: '◆',
+    iconColor: 'text-fg',
+  },
+  {
+    title: 'Fun',
+    body: 'Encouragement, rewards, and milestones turn practice into a habit kids look forward to.',
+    bg: 'bg-warn',
+    icon: '★',
+    iconColor: 'text-fg',
+  },
+];
+---
+
+<section id="programs" class="bg-bg-pale">
+  <div class="mx-auto max-w-[1240px] px-6 py-16 md:py-24">
+    <div class="text-center max-w-2xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-fg leading-tight">
+        Personalized learning, real progress
+      </h2>
+      <p class="mt-4 text-fg-subtle">
+        Three pillars that guide every session at Think Zone.
+      </p>
+    </div>
+
+    <div class="mt-12 grid md:grid-cols-3 gap-6">
+      {features.map((f) => (
+        <article class={`rounded-md ${f.bg} p-8 flex flex-col`}>
+          <div class={`text-4xl ${f.iconColor}`}>{f.icon}</div>
+          <h3 class="mt-6 text-2xl font-bold text-fg">{f.title}</h3>
+          <p class="mt-3 text-fg-subtle leading-relaxed">{f.body}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,56 @@
+---
+const faqs = [
+  {
+    q: 'How is Think Zone different from a traditional tutor?',
+    a: 'Tutors teach the same material to a group. Think Zone uses adaptive diagnostics so each child works on exactly what they need next — the plan rewrites itself every session, and difficulty/pace adjust in real time.',
+  },
+  {
+    q: 'What grades and subjects do you cover?',
+    a: 'Math for grades K–8 across all Bay Area campuses. ELA is in pilot and will open later this year.',
+  },
+  {
+    q: 'What does the first visit cost?',
+    a: 'The diagnostic and consultation are free. You see your child\'s level and a personalized plan before committing to anything.',
+  },
+  {
+    q: 'How do I know it is actually working?',
+    a: 'Monthly progress reports tied to state-test standards. You see growth, not just attendance — clear data on what is mastered and what is next.',
+  },
+  {
+    q: 'My child is ahead in math — will they actually be challenged?',
+    a: 'Yes. The adaptive system identifies skills beyond grade level and accelerates accordingly. Strong learners typically advance 1–2 grade levels per year with us.',
+  },
+  {
+    q: 'How long is a session and how often should we come?',
+    a: 'Sessions are 60–90 minutes. We recommend 1–2 sessions per week for steady progress. The adaptive system means progress depends on engagement, not just session count.',
+  },
+];
+---
+
+<section id="faq" class="bg-bg-pale">
+  <div class="mx-auto max-w-[860px] px-6 py-20 md:py-28">
+    <div class="text-center reveal-up">
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-fg leading-[1.15] tracking-tight">
+        Questions, answered
+      </h2>
+    </div>
+
+    <dl class="mt-10 md:mt-14 space-y-3">
+      {faqs.map((item, i) => (
+        <details
+          class="reveal-right group rounded-2xl bg-bg border border-border p-6 transition-all duration-300 open:shadow-card open:border-brand-pale hover:border-brand-pale"
+          open={i === 0}
+          style={`transition-delay: ${i * 80}ms;`}
+        >
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none">
+            <span class="font-bold text-fg text-base md:text-lg">{item.q}</span>
+            <span class="shrink-0 w-8 h-8 rounded-full bg-bg-soft grid place-items-center text-brand text-xl leading-none transition-transform duration-300 group-open:rotate-45">
+              +
+            </span>
+          </summary>
+          <p class="mt-4 text-fg-subtle leading-relaxed">{item.a}</p>
+        </details>
+      ))}
+    </dl>
+  </div>
+</section>

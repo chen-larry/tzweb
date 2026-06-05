@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+/* Let Tailwind scan the map-drawer JS so the classes used in its dynamically
+   injected HTML are included in the generated CSS. */
+@source "../../public/book/map-drawer.js";
+
+/* ========================================================================
+   Design tokens — extracted from https://www.jointhinkzone.com (main site)
+   These are exposed as Tailwind 4 utilities (e.g. bg-brand, text-fg-muted).
+   When in doubt, use a named token instead of an arbitrary hex.
+   ======================================================================== */
+@theme {
+  /* --- Brand --- */
+  /* Project override: brand changed from main-site purple (#9173ff) to red (#E02628). */
+  --color-brand: #E02628;
+  --color-brand-soft: #fca5a5;
+  --color-brand-pale: #fee2e2;
+
+  /* --- Semantic --- */
+  --color-cta: #ef2e2e;
+  --color-accent: #ff9f0a;
+  --color-accent-hover: #e58e08;
+  --color-success: #59b76d;
+  --color-warn: #ffc75a;
+  --color-warn-soft: #fcdc8c;
+  --color-error: #e6173e;
+  --color-info: #43a6dd;
+  --color-info-soft: #b1e3ff;
+
+  /* --- Foreground (text) --- */
+  --color-fg: #222222;
+  --color-fg-muted: #7a7a7a;
+  --color-fg-subtle: #44454c;
+  --color-fg-disabled: #999999;
+
+  /* --- Background / surface --- */
+  --color-bg: #ffffff;
+  --color-bg-pale: #fafafa;
+  --color-bg-soft: #f3f3f3;
+  --color-border: #ececec;
+  --color-border-strong: #dadada;
+
+  /* --- Typography --- */
+  /* Project override: switched from Montserrat/Roboto split to a single Roboto Flex stack
+     applied globally (headings + body). Roboto Flex is a variable font covering all weights. */
+  --font-display: "Roboto Flex", "Roboto", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Roboto Flex", "Roboto", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* --- Radius --- */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-btn: 22px;
+  --radius-pill: 70px;
+
+  /* --- Shadow --- */
+  --shadow-card: 0 0 16px 0 hsla(180, 4%, 69%, 0.24);
+  --shadow-card-hover: 0 0 16px 0 hsla(180, 4%, 69%, 0.4);
+
+  /* --- Easing (matches main site) --- */
+  --ease-brand: cubic-bezier(0.645, 0.045, 0.355, 1);
+
+  /* --- Container --- */
+  --container-pc: 1240px;
+}
+
+/* ========================================================================
+   Web fonts — pulled from main site CDN to keep visual parity.
+   Replace with self-hosted later if you want to drop the third-party hop.
+   ======================================================================== */
+@font-face {
+  font-display: swap;
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 400;
+  src: url("https://download-pa-s3.thethinkacademy.com/static-pa/static/fonts/montserrat/Montserrat-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-display: swap;
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 700;
+  src: url("https://download-pa-s3.thethinkacademy.com/static-pa/static/fonts/montserrat/Montserrat-Bold.woff2") format("woff2");
+}
+@font-face {
+  font-display: swap;
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 400;
+  src: url("https://download-pa-s3.thethinkacademy.com/static-pa/static/fonts/roboto/Roboto-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-display: swap;
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 700;
+  src: url("https://download-pa-s3.thethinkacademy.com/static-pa/static/fonts/roboto/Roboto-Bold.woff2") format("woff2");
+}
+@font-face {
+  font-display: swap;
+  font-family: "Roboto Flex";
+  font-style: normal;
+  font-weight: 100 1000;
+  src: url("https://download-pa-s3.thethinkacademy.com/static-pa/static/fonts/roboto/Roboto-Flex.woff2") format("woff2");
+}
+
+/* --- Base --- */
+html {
+  /* Removed -webkit-font-smoothing: antialiased & -moz-osx-font-smoothing: grayscale.
+     Browser default (subpixel) renders a notch heavier and matches Figma more closely. */
+  scroll-behavior: smooth;
+  /* Sticky header (50px tab bar + 64px main nav) is ~114px — give 130px buffer
+     so anchor jumps don't put the heading under the bar. */
+  scroll-padding-top: 130px;
+}
+
+section[id] {
+  scroll-margin-top: 130px;
+}
+
+/* --- Scroll-reveal: elements with .reveal* classes animate in when entering the
+   viewport. The IntersectionObserver in Layout.astro adds .is-revealed once visible.
+   Variants:
+     .reveal       — fade + 32px up (default)
+     .reveal-up    — fade + 32px up (alias, explicit)
+     .reveal-left  — fade + 40px from the left
+     .reveal-right — fade + 40px from the right
+     .reveal-scale — fade + scale 0.94 → 1
+   --- */
+.reveal,
+.reveal-up,
+.reveal-left,
+.reveal-right,
+.reveal-scale {
+  opacity: 0;
+  transition: opacity 0.75s var(--ease-brand), transform 0.75s var(--ease-brand);
+  will-change: opacity, transform;
+}
+.reveal,
+.reveal-up      { transform: translateY(32px); }
+.reveal-left    { transform: translateX(-40px); }
+.reveal-right   { transform: translateX(40px); }
+.reveal-scale   { transform: scale(0.94); }
+
+.reveal.is-revealed,
+.reveal-up.is-revealed,
+.reveal-left.is-revealed,
+.reveal-right.is-revealed,
+.reveal-scale.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal-up, .reveal-left, .reveal-right, .reveal-scale,
+  .reveal.is-revealed, .reveal-up.is-revealed, .reveal-left.is-revealed,
+  .reveal-right.is-revealed, .reveal-scale.is-revealed {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+body {
+  font-family: var(--font-display);
+  /* GRAD axis bumps perceived weight without changing width or layout.
+     Roboto Flex GRAD range: -200 (lightest) ... 0 (default) ... 150 (heaviest). */
+  font-variation-settings: "GRAD" 150;
+  color: var(--color-fg);
+  background: var(--color-bg);
+}
