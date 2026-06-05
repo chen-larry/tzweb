@@ -1,46 +1,202 @@
 ---
-const cols = [
-  {
-    heading: 'Programs',
-    items: ['Personalized Math', 'Summer Camps', '1 on 1', 'Online'],
-  },
-  {
-    heading: 'Campuses',
-    items: ['Cupertino', 'Sunnyvale', 'Milpitas', 'Fremont', 'Millbrae'],
-  },
-  {
-    heading: 'Company',
-    items: ['About', 'Careers', 'Contact', 'Privacy'],
-  },
+const programs = [
+  { label: 'Think Academy Online', href: '#' },
+  { label: 'Think Academy In-Person', href: '#' },
+  { label: 'Think Zone', href: '#' },
+  { label: '1-on-1 Tutoring', href: '#' },
 ];
+
+const about = [
+  { label: 'FAQ', href: '#' },
+  { label: 'Testimonials', href: '#' },
+  { label: 'Evaluation', href: '#' },
+  { label: 'Blog', href: '#' },
+];
+
+const pathname = Astro.url.pathname;
+const isBrandPage = pathname.startsWith('/thinkacademy');
+const isInPersonPage = pathname.startsWith('/inperson');
+const showStaticBrandColumn = isBrandPage || isInPersonPage;
+
+const footerLogoSrc = isBrandPage
+  ? '/assets/logo/thinkacademy.svg'
+  : isInPersonPage
+    ? '/assets/logo/thinkinpersonmain.jpg'
+    : '/assets/logo/main.svg';
+const footerLogoAlt = isBrandPage
+  ? 'Think Academy'
+  : isInPersonPage
+    ? 'Think Academy In-Person'
+    : 'Think Zone';
 ---
 
-<footer class="bg-bg-pale border-t border-border">
-  <div class="mx-auto max-w-[1240px] px-6 py-14 grid grid-cols-2 md:grid-cols-4 gap-10 text-sm">
-    <div class="col-span-2 md:col-span-1">
-      <img src="/assets/logo/main.svg" alt="Think Zone" width="171" height="32" class="h-8 w-auto" />
-      <p class="mt-4 text-fg-muted leading-relaxed max-w-[18rem]">
-        In-person personalized math instruction for grades K-8 across the Bay Area.
-      </p>
+<footer class="bg-[#FFFAF0]">
+  <div class="mx-auto max-w-[1240px] px-6 py-14 grid grid-cols-2 md:grid-cols-12 gap-x-8 gap-y-10">
+    {/* Brand column */}
+    <div class="col-span-2 md:col-span-3">
+      <img
+        src={footerLogoSrc}
+        alt={footerLogoAlt}
+        class={isInPersonPage ? 'h-12 w-auto' : 'h-9 w-auto'}
+      />
+      <div class="mt-10">
+        <div class="flex justify-start mb-3">
+          <span class="text-3xl leading-none" role="img" aria-label="United States">🇺🇸</span>
+        </div>
+        {showStaticBrandColumn ? (
+          <button
+            type="button"
+            class="flex items-center gap-2 font-bold text-fg hover:text-brand transition"
+          >
+            <span>Our Global Branches</span>
+            <i class="fas fa-chevron-down text-xs"></i>
+          </button>
+        ) : (
+          <div data-find-campus-wrapper data-footer-find-campus class="inline-flex">
+            {/* No campus selected */}
+            <button
+              type="button"
+              data-find-campus-btn
+              data-find-campus-default
+              onclick="if (typeof openMapDrawer === 'function') openMapDrawer('findCampus');"
+              class="flex items-center gap-2 font-bold text-fg hover:text-brand transition"
+            >
+              <span data-find-campus-label>Find Location</span>
+              <i class="fas fa-chevron-down text-xs"></i>
+            </button>
+            {/* Campus selected */}
+            <div
+              data-find-campus-btn
+              data-find-campus-selected
+              class="items-center gap-3"
+            >
+              <span data-find-campus-label class="font-bold text-fg"></span>
+              <button
+                type="button"
+                onclick="if (typeof openMapDrawer === 'function') openMapDrawer('findCampus');"
+                class="text-xs font-semibold text-brand hover:underline"
+              >
+                Change
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
     </div>
 
-    {cols.map((col) => (
-      <nav>
-        <h4 class="font-bold text-fg">{col.heading}</h4>
-        <ul class="mt-3 space-y-2">
-          {col.items.map((item) => (
-            <li>
-              <a href="#" class="text-fg-muted hover:text-brand transition">{item}</a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    ))}
+    {/* Programs column */}
+    <nav class="md:col-span-2">
+      <h4 class="text-xs font-bold tracking-[0.15em] text-fg-muted uppercase mb-4">
+        Programs
+      </h4>
+      <ul class="space-y-3">
+        {programs.map((item) => (
+          <li>
+            <a href={item.href} class="text-sm text-fg hover:text-brand transition">
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    {/* About Us column */}
+    <nav class="md:col-span-2">
+      <h4 class="text-xs font-bold tracking-[0.15em] text-fg-muted uppercase mb-4">
+        About Us
+      </h4>
+      <ul class="space-y-3">
+        {about.map((item) => (
+          <li>
+            <a href={item.href} class="text-sm text-fg hover:text-brand transition">
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    {/* Contact Us column */}
+    <div class="md:col-span-2">
+      <h4 class="text-xs font-bold tracking-[0.15em] text-fg-muted uppercase mb-4">
+        Contact Us
+      </h4>
+      <ul class="space-y-3">
+        <li>
+          <a
+            href="mailto:contact@thethinkacademy.com"
+            class="text-sm text-fg hover:text-brand transition underline underline-offset-2"
+          >
+            contact@thethinkacademy.com
+          </a>
+        </li>
+        <li>
+          <a href="tel:+18448446587" class="text-sm text-fg hover:text-brand transition">
+            +1 (844) 844-6587
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    {/* Follow Us column */}
+    <div class="md:col-span-1">
+      <h4 class="text-xs font-bold tracking-[0.15em] text-fg-muted uppercase mb-4 whitespace-nowrap">
+        Follow Us
+      </h4>
+      <div class="flex items-center gap-3">
+        <a
+          href="#"
+          aria-label="Facebook"
+          class="w-9 h-9 rounded-full bg-black text-white flex items-center justify-center hover:opacity-80 transition"
+        >
+          <i class="fab fa-facebook-f text-base"></i>
+        </a>
+        <a
+          href="#"
+          aria-label="YouTube"
+          class="w-11 h-9 rounded-md bg-[#FF0000] text-white flex items-center justify-center hover:opacity-80 transition"
+        >
+          <i class="fab fa-youtube text-base"></i>
+        </a>
+      </div>
+    </div>
+
+    {/* Download App column */}
+    <div class="md:col-span-2">
+      <h4 class="text-xs font-bold tracking-[0.15em] text-fg-muted uppercase mb-4 whitespace-nowrap">
+        Download Our App
+      </h4>
+      <div class="flex flex-col gap-2.5">
+        <a
+          href="#"
+          aria-label="Get it on Google Play"
+          class="flex items-center gap-2 px-3 py-2 bg-black text-white rounded-lg hover:opacity-90 transition"
+        >
+          <i class="fab fa-google-play text-xl"></i>
+          <div class="text-left leading-tight">
+            <div class="text-[9px] uppercase opacity-90">Get it on</div>
+            <div class="text-sm font-semibold">Google Play</div>
+          </div>
+        </a>
+        <a
+          href="#"
+          aria-label="Download on the App Store"
+          class="flex items-center gap-2 px-3 py-2 bg-black text-white rounded-lg hover:opacity-90 transition"
+        >
+          <i class="fab fa-apple text-2xl"></i>
+          <div class="text-left leading-tight">
+            <div class="text-[9px] uppercase opacity-90">Download on the</div>
+            <div class="text-sm font-semibold">App Store</div>
+          </div>
+        </a>
+      </div>
+    </div>
   </div>
 
-  <div class="border-t border-border">
+  {/* Bottom bar */}
+  <div class="border-t border-black/5">
     <div class="mx-auto max-w-[1240px] px-6 py-5 flex flex-col sm:flex-row gap-2 sm:gap-0 items-center justify-between text-xs text-fg-muted">
-      <span>© 2026 Think Zone. All rights reserved.</span>
+      <span>© 2026 Think Academy. All rights reserved.</span>
       <div class="flex gap-5">
         <a href="#" class="hover:text-fg transition">Terms</a>
         <a href="#" class="hover:text-fg transition">Privacy</a>

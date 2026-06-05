@@ -1,9 +1,31 @@
 ---
+interface NavItem {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  navItems?: NavItem[];
+}
+
+const defaultNavItems: NavItem[] = [
+  { label: 'Math', href: '#math' },
+  { label: 'ELA', href: '#ela' },
+  { label: 'Summercamp', href: '/summercamp' },
+  { label: 'FAQ', href: '/faq' },
+];
+
+const { navItems = defaultNavItems } = Astro.props;
+
+const pathname = Astro.url.pathname;
+const isBrandPage = pathname.startsWith('/thinkacademy');
+const isInPersonPage = pathname.startsWith('/inperson');
+
 const tabs = [
   {
     label: 'Think Academy',
-    href: 'https://www.thethinkacademy.com', // TODO: confirm brand home URL
-    active: false,
+    href: '/thinkacademy',
+    active: isBrandPage,
     // no icon — text-only entry
   },
   {
@@ -11,32 +33,44 @@ const tabs = [
     href: 'https://www.thethinkacademy.com',
     icon: '/assets/logo/online.svg',
     active: false,
+    external: true,
   },
   {
     label: 'In Person',
-    href: 'https://www.thethinkacademy.com/inperson',
+    href: '/inperson',
     icon: '/assets/logo/inperson.svg',
-    active: false,
+    active: isInPersonPage,
   },
   {
     label: 'Think Zone',
-    href: 'https://www.jointhinkzone.com/',
+    href: '/',
     icon: '/assets/logo/thinkzone.svg',
-    active: true,
+    active: !isBrandPage && !isInPersonPage,
   },
   {
     label: '1 On 1',
     href: 'https://www.thethinkacademy.com/1on1',
     icon: '/assets/logo/1on1.svg',
     active: false,
+    external: true,
   },
 ];
 
-const navItems = [
-  { label: 'Math', href: '/math' },
-  { label: 'ELA', href: '/english' },
-  { label: 'Summercamp', href: '/summercamp' },
-];
+const logoSrc = isBrandPage
+  ? '/assets/logo/thinkacademy.svg'
+  : isInPersonPage
+    ? '/assets/logo/thinkinpersonmain.jpg'
+    : '/assets/logo/main.svg';
+const logoAlt = isBrandPage
+  ? 'Think Academy'
+  : isInPersonPage
+    ? 'Think Academy In-Person'
+    : 'Think Zone';
+const logoHref = isBrandPage
+  ? '/thinkacademy'
+  : isInPersonPage
+    ? '/inperson'
+    : '/';
 ---
 
 <header class="sticky top-0 z-40">
@@ -46,6 +80,8 @@ const navItems = [
       {tabs.map((t, idx) => (
         <a
           href={t.href}
+          target={t.external ? '_blank' : undefined}
+          rel={t.external ? 'noopener noreferrer' : undefined}
           class:list={[
             'flex items-center gap-2 h-[50px] transition',
             idx === 0 ? 'px-8 md:px-10' : 'px-3 md:px-5',
@@ -79,36 +115,98 @@ const navItems = [
   <div class="bg-bg border-b border-border">
     <div class="flex items-stretch h-16">
       <div class="flex items-center gap-8 px-8 md:px-10 flex-1 min-w-0">
-        <a href="/" class="flex items-center shrink-0" aria-label="Think Zone home">
+        <a
+          href={logoHref}
+          class="flex items-center shrink-0"
+          aria-label={`${logoAlt} home`}
+        >
           <img
-            src="/assets/logo/main.svg"
-            alt="Think Zone"
+            src={logoSrc}
+            alt={logoAlt}
             width="171"
             height="32"
             class="h-8 w-auto"
           />
         </a>
         <nav class="hidden md:flex items-center gap-8">
-          {navItems.map((item) => (
-            <a
-              href={item.href}
-              class="text-base leading-6 font-semibold capitalize tracking-normal text-brand hover:opacity-70 transition"
-            >
-              {item.label}
-            </a>
-          ))}
+          {navItems.map((item) => {
+            const isSummercamp = item.href === '/summercamp';
+            return (
+              <a
+                href={item.href}
+                data-summercamp-link={isSummercamp ? '' : undefined}
+                class="text-base leading-6 font-semibold capitalize tracking-normal text-brand hover:opacity-70 transition"
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
       </div>
 
+      {!isBrandPage && (
       <div class="hidden lg:flex items-center gap-5 pr-16 md:pr-24">
-        <button
-          type="button"
-          onclick="if (typeof openMapDrawer === 'function') openMapDrawer('findCampus');"
-          class="flex items-center gap-2 px-4 py-2 rounded-pill bg-bg-soft text-base leading-6 font-semibold capitalize tracking-normal text-fg hover:bg-border transition cursor-pointer"
-        >
-          <img src="/assets/icons/find-school.svg" alt="" width="18" height="18" class="w-[18px] h-[18px]" />
-          Find a Campus
-        </button>
+        <div class="relative" data-find-campus-wrapper>
+          <button
+            type="button"
+            data-find-campus-btn
+            onclick="if (typeof openMapDrawer === 'function') openMapDrawer('findCampus');"
+            class="flex items-center gap-2 px-4 py-2 rounded-pill bg-bg-soft text-base leading-6 font-semibold capitalize tracking-normal text-fg hover:bg-border transition cursor-pointer"
+          >
+            <img src="/assets/icons/find-school.svg" alt="" width="18" height="18" class="w-[18px] h-[18px]" />
+            <span data-find-campus-label>Find Location</span>
+          </button>
+          {/* Hover popover - only visible when a campus is selected */}
+          <div
+            data-find-campus-info
+            class="absolute right-0 top-full mt-2 w-72 bg-white rounded-xl shadow-lg border border-border p-4 z-50 invisible opacity-0 transition pointer-events-none"
+          >
+            <div class="flex items-center justify-between gap-2 mb-3 pb-3 border-b border-border">
+              <span data-info-name class="font-bold text-fg text-base truncate">—</span>
+              <a
+                data-info-directions
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Get directions"
+                class="flex items-center gap-1 px-2 py-1 text-xs font-semibold text-brand bg-brand-pale hover:bg-brand-soft rounded-md transition shrink-0"
+              >
+                <i class="fas fa-route text-xs"></i>
+                <span>Directions</span>
+              </a>
+            </div>
+            <div class="space-y-2.5 text-xs">
+              <div class="flex items-start gap-2">
+                <i class="fas fa-location-dot text-fg-muted mt-0.5 w-3 text-center"></i>
+                <span data-info-address class="text-fg-subtle leading-relaxed"></span>
+              </div>
+              <a data-info-phone-link href="tel:" class="flex items-center gap-2 hover:text-brand transition">
+                <i class="fas fa-phone text-fg-muted w-3 text-center"></i>
+                <span data-info-phone class="text-fg-subtle"></span>
+              </a>
+              <a data-info-email-link href="mailto:" class="flex items-center gap-2 hover:text-brand transition">
+                <i class="fas fa-envelope text-fg-muted w-3 text-center"></i>
+                <span data-info-email class="text-fg-subtle truncate"></span>
+              </a>
+            </div>
+            <a
+              data-info-link
+              href="#"
+              class="mt-4 flex items-center justify-center gap-2 w-full py-2 bg-brand hover:opacity-90 text-white rounded-lg font-semibold text-sm transition"
+            >
+              <span>Go to Center Page</span>
+              <i class="fas fa-arrow-right text-xs"></i>
+            </a>
+            <button
+              type="button"
+              onclick="if (typeof openMapDrawer === 'function') openMapDrawer('findCampus');"
+              class="mt-2 flex items-center justify-center gap-2 w-full py-2 border border-border hover:border-brand text-fg-muted hover:text-brand rounded-lg font-semibold text-sm transition cursor-pointer"
+            >
+              <i class="fas fa-map text-xs"></i>
+              <span>View all 8 locations</span>
+            </button>
+          </div>
+        </div>
         <a
           href="#"
           class="flex items-center gap-2 text-base leading-6 font-semibold capitalize tracking-normal text-fg-muted hover:text-fg transition"
@@ -118,14 +216,42 @@ const navItems = [
         </a>
       </div>
 
-      <button
-        type="button"
-        onclick="if (typeof openEvaluationMapDrawer === 'function') openEvaluationMapDrawer();"
-        class="self-start h-24 flex flex-col items-center justify-center px-6 md:px-8 bg-brand text-white text-sm font-bold leading-tight whitespace-nowrap hover:opacity-90 transition rounded-b-[16px] shadow-[0_4px_8px_0_rgba(0,0,0,0.15)] mr-8 md:mr-12 border-none cursor-pointer"
+      <a
+        href="/book/index.html"
+        class="self-start h-24 flex flex-col items-center justify-center px-6 md:px-8 bg-brand text-white text-sm font-bold leading-tight whitespace-nowrap hover:opacity-90 transition rounded-b-[16px] shadow-[0_4px_8px_0_rgba(0,0,0,0.15)] mr-8 md:mr-12"
       >
         <span>Schedule an</span>
         <span>Evaluation</span>
-      </button>
+      </a>
+      )}
     </div>
   </div>
 </header>
+
+<script is:inline>
+  (function () {
+    function handleSummercampClick(event) {
+      try {
+        var raw = localStorage.getItem('selectedCampus');
+        if (!raw) return;
+        var data = JSON.parse(raw);
+        if (data && data.slug) {
+          event.preventDefault();
+          window.location.href = '/summercamp/' + data.slug;
+        }
+      } catch (e) {}
+    }
+    function bind() {
+      document.querySelectorAll('[data-summercamp-link]').forEach(function (a) {
+        if (a.dataset.summercampBound) return;
+        a.dataset.summercampBound = '1';
+        a.addEventListener('click', handleSummercampClick);
+      });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bind);
+    } else {
+      bind();
+    }
+  })();
+</script>
