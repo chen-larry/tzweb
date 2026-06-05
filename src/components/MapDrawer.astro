@@ -1,99 +1,166 @@
 ---
-// Map Drawer - Campus Selection
-const campuses = [
-  { id: 'cupertino', name: 'Cupertino' },
-  { id: 'sanjose', name: 'San Jose' },
-  { id: 'paloalto', name: 'Palo Alto' },
-  { id: 'losaltos', name: 'Los Altos' },
-  { id: 'mountainview', name: 'Mountain View' },
-  { id: 'sunnyvale', name: 'Sunnyvale' },
-  { id: 'fremont', name: 'Fremont' },
-  { id: 'pleasanton', name: 'Pleasanton' }
-];
+// Map Drawer - Uses /book/map-drawer.js for full functionality
 ---
 
-<div id="map-drawer" class="fixed inset-0 z-50 hidden">
-  <!-- Backdrop -->
-  <div class="absolute inset-0 bg-black/50" id="drawer-backdrop"></div>
-
-  <!-- Drawer Panel -->
-  <div class="absolute bottom-0 right-0 w-full md:w-96 bg-white rounded-t-2xl md:rounded-2xl shadow-2xl max-h-96 flex flex-col">
-    <!-- Header -->
-    <div class="p-6 border-b border-brand/10">
-      <h2 class="text-2xl font-bold text-fg mb-2">Choose Your Campus</h2>
-      <p class="text-sm text-fg-muted">Select a location to proceed with registration</p>
-    </div>
-
-    <!-- Campus List -->
-    <div class="flex-1 overflow-y-auto p-6 space-y-2">
-      {campuses.map((campus) => (
-        <button
-          type="button"
-          data-campus-id={campus.id}
-          class="w-full text-left px-4 py-3 rounded-lg border-2 border-brand/10 hover:border-brand hover:bg-brand/5 transition-all campus-option"
-        >
-          <p class="font-semibold text-fg">{campus.name}</p>
-        </button>
-      ))}
-    </div>
-
-    <!-- Footer with Evaluation Button -->
-    <div class="p-6 border-t border-brand/10 bg-white rounded-b-2xl md:rounded-b-none">
-      <button
-        id="drawer-register-btn"
-        type="button"
-        disabled
-        class="w-full px-6 py-3 rounded-full bg-brand text-white font-bold disabled:opacity-50 disabled:cursor-not-allowed hover:shadow-card-hover transition"
-      >
-        Schedule an Evaluation
-      </button>
-      <p class="text-xs text-fg-muted text-center mt-2">Select a campus to continue</p>
-    </div>
-  </div>
+<!-- 图片预览模态框 -->
+<div
+  id="imagePreviewModal"
+  class="fixed inset-0 z-[9999] hidden flex items-center justify-center bg-black/90 p-5"
+  onclick="if(event.target.id === 'imagePreviewModal') closeImagePreview()"
+>
+  <img
+    id="previewImage"
+    src=""
+    alt="Preview"
+    class="max-w-[90%] max-h-[90%] object-contain rounded-lg"
+    onclick="event.stopPropagation()"
+  />
 </div>
 
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const drawer = document.getElementById('map-drawer');
-    const backdrop = document.getElementById('drawer-backdrop');
-    const registerBtn = document.getElementById('drawer-register-btn');
-    const campusOptions = document.querySelectorAll('.campus-option');
-    let selectedCampus = null;
+<style>
+  #imagePreviewModal {
+    animation: fadeIn 0.2s ease;
+  }
 
-    // 打开抽屉
-    window.openMapDrawer = () => {
-      drawer.classList.remove('hidden');
-      selectedCampus = null;
-      registerBtn.disabled = true;
-      campusOptions.forEach(opt => opt.classList.remove('border-brand', 'bg-brand/5'));
-    };
+  #imagePreviewModal img {
+    animation: zoomIn 0.2s ease;
+  }
 
-    // 关闭抽屉
-    const closeDrawer = () => {
-      drawer.classList.add('hidden');
-    };
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
 
-    // 点击背景关闭
-    backdrop.addEventListener('click', closeDrawer);
+  @keyframes zoomIn {
+    from {
+      transform: scale(0.8);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
 
-    // 校区选择
-    campusOptions.forEach((option) => {
-      option.addEventListener('click', () => {
-        campusOptions.forEach(opt => opt.classList.remove('border-brand', 'bg-brand/5'));
-        option.classList.add('border-brand', 'bg-brand/5');
-        selectedCampus = option.dataset.campusId;
-        registerBtn.disabled = false;
-      });
-    });
+  /* 移动/桌面适配 */
+  html.is-mobile .desktop-only {
+    display: none !important;
+  }
+  html.is-desktop .mobile-only {
+    display: none !important;
+  }
 
-    // Schedule an Evaluation 按钮
-    registerBtn.addEventListener('click', () => {
-      if (selectedCampus) {
-        // 保存选中的校区
-        sessionStorage.setItem('selectedCampus', selectedCampus);
-        // 跳转到预约诊断页面
-        window.location.href = '/book/index.html?type=evaluation';
-      }
-    });
-  });
-</script>
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* 地图样式 */
+  #map {
+    width: 100%;
+    height: 100%;
+    background: #e5e7eb;
+  }
+
+  .leaflet-layer,
+  .leaflet-control-zoom-in,
+  .leaflet-control-zoom-out,
+  .leaflet-control-attribution {
+    filter: grayscale(100%);
+  }
+
+  .leaflet-container {
+    font-family: inherit;
+  }
+
+  .leaflet-popup-content {
+    margin: 0 !important;
+  }
+
+  .leaflet-popup-content-wrapper {
+    padding: 0 !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+  }
+
+  .pop-card {
+    width: 240px;
+    font-family: inherit;
+  }
+
+  .pop-card img {
+    display: block;
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+  }
+
+  .pop-card .pc-body {
+    padding: 16px;
+  }
+
+  .pop-card .pc-title {
+    font-weight: 700;
+    font-size: 16px;
+    color: #1f2937;
+    margin-bottom: 4px;
+  }
+
+  .pop-card .pc-addr {
+    font-size: 13px;
+    color: #6b7280;
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+
+  .pop-card .pc-meta {
+    font-size: 14px;
+    color: #6750eb;
+    margin-top: 8px;
+    font-weight: 600;
+  }
+
+  .pop-card .pc-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: #6750eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .pop-card .pc-btn:hover {
+    background: #5a3ed4;
+  }
+
+  html.is-mobile #mapInnerFlex {
+    flex-direction: column;
+  }
+
+  html.is-mobile #mapMapPanel {
+    order: 1;
+    height: 45vh;
+    flex: 0 0 45vh;
+    min-height: 0;
+    transition: height 0.3s ease, flex 0.3s ease;
+  }
+
+  html.is-mobile #mapListPanel {
+    order: 2;
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+  }
+</style>

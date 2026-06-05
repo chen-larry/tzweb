@@ -125,6 +125,16 @@ function initMapDrawer() {
     });
 }
 
+// 打开地图抽屉（for evaluation）
+function openEvaluationMapDrawer() {
+    return openMapDrawer('evaluation');
+}
+
+// 打开地图抽屉（for booking/find campus）
+function openBookingMapDrawer() {
+    window.location.href = 'https://www.jointhinkzone.com/order/create-bm/20714?orderOrigin=1';
+}
+
 // 打开地图抽屉
 function openMapDrawer(source = 'findCampus') {
     mapDrawerSource = source;
@@ -530,11 +540,20 @@ function handleScheduleEvaluation() {
         alert('请先选择校区');
         return;
     }
-    const params = new URLSearchParams({ locId: target.id });
-    params.set('lat', target.lat);
-    params.set('lng', target.lng);
-    closeMapDrawer();
-    window.location.href = `evaluation.html?${params}`;
+
+    if (mapDrawerSource === 'evaluation') {
+        // 用于 web 页面的评估预约流程
+        sessionStorage.setItem('selectedCampus', target.id);
+        closeMapDrawer();
+        window.location.href = '/book/index.html?type=evaluation';
+    } else {
+        // 原有的 book 页面流程
+        const params = new URLSearchParams({ locId: target.id });
+        params.set('lat', target.lat);
+        params.set('lng', target.lng);
+        closeMapDrawer();
+        window.location.href = `evaluation.html?${params}`;
+    }
 }
 
 // 图片预览
