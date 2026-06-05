@@ -78,7 +78,7 @@ function initMapDrawer() {
         <div id="mapDrawer" class="fixed top-0 right-0 bottom-0 bg-white shadow-2xl w-full md:w-[860px] lg:w-[1000px] transform translate-x-full transition-transform duration-300 flex flex-col">
             <!-- PC端顶部 -->
             <div class="hidden md:flex px-6 py-4 border-b justify-between items-center shrink-0">
-                <div class="text-xl font-bold text-gray-800">
+                <div class="text-xl font-bold text-gray-800" id="drawerTitle">
                     Find a Think Zone Center near you
                 </div>
                 <button onclick="closeMapDrawer()" class="text-gray-400 hover:text-gray-600 transition">
@@ -135,6 +135,15 @@ function openMapDrawer(source = 'findCampus') {
             }
         }
     } catch (e) {}
+
+    // 更新标题文案
+    const titleText = mapDrawerSource === 'evaluation'
+        ? 'Choose a Think Zone Center for your evaluation'
+        : 'Find a Think Zone Center near you';
+    const titleEl = document.getElementById('drawerTitle');
+    const mobileTitle = document.getElementById('drawerMobileTitle');
+    if (titleEl) titleEl.textContent = titleText;
+    if (mobileTitle) mobileTitle.textContent = titleText;
 
     const overlay = document.getElementById('mapOverlay');
     const drawer = document.getElementById('mapDrawer');
@@ -347,10 +356,9 @@ function renderLocationList(shouldAutoScroll = false) {
                             </div>
                         </div>
                         <div class="space-y-2 mt-3">
-                            ${mapDrawerSource === 'findCampus' ? `<button onclick="event.stopPropagation(); handleGoToCenterPage(${loc.id});" class="w-full py-2.5 bg-brand-pale hover:bg-brand-soft text-brand rounded-lg font-semibold transition text-sm">Go to center page</button>` : ''}
-                            <button onclick="event.stopPropagation(); handleScheduleEvaluation();" class="w-full py-2.5 bg-brand hover:opacity-90 text-white rounded-lg font-semibold shadow-md transition text-sm">
+                            ${mapDrawerSource === 'evaluation' ? `<button onclick="event.stopPropagation(); handleScheduleEvaluation();" class="w-full py-2.5 bg-brand hover:opacity-90 text-white rounded-lg font-semibold shadow-md transition text-sm">
                                 Schedule an evaluation
-                            </button>
+                            </button>` : `<button onclick="event.stopPropagation(); handleGoToCenterPage(${loc.id});" class="w-full py-2.5 bg-brand-pale hover:bg-brand-soft text-brand rounded-lg font-semibold transition text-sm">Go to center page</button>`}
                         </div>
                         <div class="mt-3 flex items-center justify-center">
                             <a href="tel:${loc.phone}" onclick="event.stopPropagation();" class="inline-flex items-center gap-1.5 text-brand hover:text-brand font-medium text-xs">
@@ -397,12 +405,14 @@ function renderLocationList(shouldAutoScroll = false) {
                         </p>
                     </div>
                     <div class="mt-3 grid grid-cols-2 gap-2">
-                        <button onclick="event.stopPropagation(); useCampus(${loc.id});" class="py-2 bg-brand hover:opacity-90 text-white rounded-lg font-semibold shadow-sm transition text-sm">
+                        ${mapDrawerSource === 'evaluation' ? `<button onclick="event.stopPropagation(); handleScheduleEvaluation();" class="col-span-2 py-2 bg-brand hover:opacity-90 text-white rounded-lg font-semibold shadow-sm transition text-sm">
+                            Schedule an evaluation
+                        </button>` : `<button onclick="event.stopPropagation(); useCampus(${loc.id});" class="py-2 bg-brand hover:opacity-90 text-white rounded-lg font-semibold shadow-sm transition text-sm">
                             Use Location
                         </button>
                         <button onclick="event.stopPropagation(); handleGoToCenterPage(${loc.id});" class="py-2 bg-white border border-brand text-brand hover:bg-brand-pale rounded-lg font-semibold transition text-sm">
                             Go to Center Page
-                        </button>
+                        </button>`}
                     </div>
                 </div>
             `;
@@ -541,8 +551,7 @@ function handleGoToCenterPage(locId) {
         return;
     }
     closeMapDrawer();
-    const slug = target.name.toLowerCase().replace(/\s+/g, '-');
-    window.location.href = `/campus/${slug}`;
+    window.location.href = `https://www.jointhinkzone.com/${target.name}`;
 }
 
 // 选择校区 - 关闭弹窗并更新Find a Campus按钮文案
