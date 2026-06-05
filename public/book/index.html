@@ -2355,11 +2355,31 @@
             console.log('[DEBUG] DOMContentLoaded fired');
             resetWizard();
             console.log('[DEBUG] resetWizard completed');
-            const locId = parseInt(new URLSearchParams(window.location.search).get('locId'));
+            const params = new URLSearchParams(window.location.search);
+            const locId = parseInt(params.get('locId'));
             if (locId) {
                 const preselected = locations.find(l => l.id === locId);
                 if (preselected) { selectedLocation = preselected; recommendedLocation = preselected; }
             }
+
+            // Fall back to ?campus=<slug> URL param or localStorage.selectedCampus
+            // (set by the main-site map drawer / hero CTAs). Skips the campus popup
+            // when the user has already picked a center elsewhere on the site.
+            if (!selectedLocation) {
+                let slug = params.get('campus');
+                if (!slug) {
+                    try {
+                        const saved = JSON.parse(localStorage.getItem('selectedCampus') || 'null');
+                        if (saved && typeof saved.slug === 'string') slug = saved.slug;
+                    } catch (e) {}
+                }
+                if (slug) {
+                    const normalize = s => String(s).toLowerCase().replace(/\s+/g, '-');
+                    const preselected = locations.find(l => normalize(l.name) === slug);
+                    if (preselected) { selectedLocation = preselected; recommendedLocation = preselected; }
+                }
+            }
+
             showLeadPage({ autoOpenMap: !selectedLocation });
             requestAnimationFrame(updateMobileOffsets);
         });
