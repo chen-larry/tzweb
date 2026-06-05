@@ -1,0 +1,204 @@
+---
+interface Props {
+  campuses?: Array<{
+    id: number;
+    name: string;
+    session?: string;
+    dates?: string;
+    days?: string;
+    timeSlots?: string[];
+  }>;
+}
+
+const defaultCampuses = [
+  { id: 1, name: "Cupertino" },
+  { id: 2, name: "Sunnyvale" },
+  { id: 3, name: "Fremont" },
+  { id: 4, name: "Millbrae" },
+  { id: 5, name: "Campbell" },
+  { id: 6, name: "Union City" },
+  { id: 7, name: "Redwood City" },
+  { id: 8, name: "Milpitas" }
+];
+
+const { campuses = defaultCampuses } = Astro.props;
+---
+
+<section class="relative bg-bg py-12 md:py-20">
+  <div class="mx-auto max-w-[1240px] px-6">
+    <div class="text-center max-w-2xl mx-auto reveal-up mb-12">
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-fg leading-[1.15] tracking-tight">
+        Flexible Learning Plans
+      </h2>
+    </div>
+
+    <!-- Main enrollment grid -->
+    <div class="max-w-6xl mx-auto reveal-up" style="transition-delay: 100ms;">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- Card 1: Select Center -->
+        <div class="bg-white border border-border rounded-[0.75rem] p-8 shadow-sm">
+          <h3 class="text-lg font-bold text-fg mb-6 flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-brand-light text-brand font-bold text-sm">1</span>
+            Select Center
+          </h3>
+          <div class="grid grid-cols-2 gap-3" id="location-tags">
+            {campuses.map((campus) => (
+              <button
+                type="button"
+                data-campus-id={campus.id}
+                class="location-tag px-4 py-3 bg-bg border border-border rounded-lg text-fg text-sm font-medium transition-all hover:bg-brand hover:text-white hover:border-brand hover:shadow-md"
+                onclick="selectLocation(event)"
+              >
+                {campus.name}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Card 2: Pick Schedule -->
+        <div class="bg-white border border-border rounded-[0.75rem] p-8 shadow-sm">
+          <h3 class="text-lg font-bold text-fg mb-6 flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-brand-light text-brand font-bold text-sm">2</span>
+            Pick Schedule
+          </h3>
+          <div class="bg-sky-50 border border-sky-200 rounded-lg p-3 text-sky-900 text-sm font-medium text-center mb-6">
+            Choose 2 slots per week
+          </div>
+
+          <div class="flex gap-2 mb-4 pb-4 border-b border-border flex-wrap">
+            <button class="schedule-tab active px-3 py-2 text-sm font-semibold text-fg-muted bg-none border-none cursor-pointer transition-all rounded" onclick="openTab(event, 'tue')">
+              Tuesday
+            </button>
+            <button class="schedule-tab px-3 py-2 text-sm font-semibold text-fg-muted bg-none border-none cursor-pointer transition-all rounded" onclick="openTab(event, 'wed')">
+              Wednesday
+            </button>
+            <button class="schedule-tab px-3 py-2 text-sm font-semibold text-fg-muted bg-none border-none cursor-pointer transition-all rounded" onclick="openTab(event, 'thu')">
+              Thursday
+            </button>
+            <button class="schedule-tab px-3 py-2 text-sm font-semibold text-fg-muted bg-none border-none cursor-pointer transition-all rounded" onclick="openTab(event, 'fri')">
+              Friday
+            </button>
+            <button class="schedule-tab px-3 py-2 text-sm font-semibold text-fg-muted bg-none border-none cursor-pointer transition-all rounded" onclick="openTab(event, 'sat')">
+              Saturday
+            </button>
+          </div>
+
+          <!-- Weekday schedule -->
+          <div class="schedule-panel active" id="weekday-panel">
+            <div class="mb-4">
+              <p class="text-xs font-bold text-fg-muted uppercase tracking-wide mb-3">Afternoon</p>
+              <div class="grid grid-cols-2 gap-2">
+                <div class="px-3 py-2 bg-bg border border-border rounded text-center text-sm font-medium text-fg hover:border-brand hover:text-brand transition-all cursor-pointer">3:00pm - 4:00pm</div>
+                <div class="px-3 py-2 bg-bg border border-border rounded text-center text-sm font-medium text-fg hover:border-brand hover:text-brand transition-all cursor-pointer">4:00pm - 5:00pm</div>
+                <div class="px-3 py-2 bg-bg border border-border rounded text-center text-sm font-medium text-fg hover:border-brand hover:text-brand transition-all cursor-pointer">5:00pm - 6:00pm</div>
+                <div class="px-3 py-2 bg-bg border border-border rounded text-center text-sm font-medium text-fg hover:border-brand hover:text-brand transition-all cursor-pointer">6:30pm - 7:30pm</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Saturday schedule -->
+          <div class="schedule-panel" id="sat-panel">
+            <div class="mb-4">
+              <p class="text-xs font-bold text-fg-muted uppercase tracking-wide mb-3">Morning</p>
+              <div class="grid grid-cols-2 gap-2 mb-4">
+                <div class="px-3 py-2 bg-bg border border-border rounded text-center text-sm font-medium text-fg hover:border-brand hover:text-brand transition-all cursor-pointer">9:00am - 10:00am</div>
+                <div class="px-3 py-2 bg-bg border border-border rounded text-center text-sm font-medium text-fg hover:border-brand hover:text-brand transition-all cursor-pointer">10:00am - 11:00am</div>
+                <div class="px-3 py-2 bg-bg border border-border rounded text-center text-sm font-medium text-fg hover:border-brand hover:text-brand transition-all cursor-pointer">11:00am - 12:00pm</div>
+              </div>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-fg-muted uppercase tracking-wide mb-3">Afternoon</p>
+              <div class="grid grid-cols-2 gap-2">
+                <div class="px-3 py-2 bg-bg border border-border rounded text-center text-sm font-medium text-fg hover:border-brand hover:text-brand transition-all cursor-pointer">2:00pm - 3:00pm</div>
+                <div class="px-3 py-2 bg-bg border border-border rounded text-center text-sm font-medium text-fg hover:border-brand hover:text-brand transition-all cursor-pointer">3:00pm - 4:00pm</div>
+                <div class="px-3 py-2 bg-bg border border-border rounded text-center text-sm font-medium text-fg hover:border-brand hover:text-brand transition-all cursor-pointer">4:00pm - 5:00pm</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Register Now -->
+        <div class="bg-[#0f172a] border-0 rounded-[0.75rem] p-8 shadow-sm text-white">
+          <h3 class="text-lg font-bold text-white mb-6 flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-indigo-100 text-brand font-bold text-sm">3</span>
+            Register Now
+          </h3>
+
+          <div class="text-center mb-6">
+            <div class="text-4xl font-bold mb-1">$35</div>
+            <div class="text-sm text-slate-400">/hour</div>
+          </div>
+
+          <ul class="space-y-3 mb-8 text-sm text-slate-200">
+            <li class="flex items-start gap-2">
+              <span class="text-brand font-bold flex-shrink-0">✓</span>
+              <span>Custom Math or ELA Path</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-brand font-bold flex-shrink-0">✓</span>
+              <span>100% In-Person Tutor Guidance</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-brand font-bold flex-shrink-0">✓</span>
+              <span>3-Tier Progress Reports</span>
+            </li>
+          </ul>
+
+          <a
+            href="/book/index.html"
+            class="w-full block px-6 py-3 rounded-pill bg-brand text-white font-bold text-center transition-all hover:opacity-90 hover:shadow-lg hover:-translate-y-0.5"
+          >
+            Register Now
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function selectLocation(event) {
+    const buttons = document.querySelectorAll('.location-tag');
+    buttons.forEach(btn => {
+      btn.classList.remove('bg-brand', 'text-white', 'border-brand');
+      btn.classList.add('bg-bg', 'text-fg', 'border-border');
+    });
+
+    event.currentTarget.classList.add('bg-brand', 'text-white', 'border-brand');
+    event.currentTarget.classList.remove('bg-bg', 'text-fg', 'border-border');
+  }
+
+  function openTab(event, day) {
+    // Remove active from all tabs
+    document.querySelectorAll('.schedule-tab').forEach(tab => {
+      tab.classList.remove('active', 'bg-brand', 'text-white');
+      tab.classList.add('text-fg-muted');
+    });
+
+    // Hide all panels
+    document.querySelectorAll('.schedule-panel').forEach(panel => {
+      panel.classList.remove('active');
+      panel.style.display = 'none';
+    });
+
+    // Activate clicked tab
+    event.currentTarget.classList.add('active', 'bg-brand', 'text-white');
+    event.currentTarget.classList.remove('text-fg-muted');
+
+    // Show selected panel
+    const panelId = day === 'sat' ? 'sat-panel' : 'weekday-panel';
+    const panel = document.getElementById(panelId);
+    if (panel) {
+      panel.classList.add('active');
+      panel.style.display = 'block';
+    }
+  }
+</script>
+
+<style>
+  .schedule-tab.active {
+    @apply bg-brand text-white;
+  }
+</style>
