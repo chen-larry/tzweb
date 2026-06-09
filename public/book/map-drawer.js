@@ -642,11 +642,10 @@ function updateCTACallout(campus) {
 function updateFindCampusInfo(campus) {
     document.querySelectorAll('[data-find-campus-wrapper]').forEach(w => {
         w.dataset.active = 'true';
-        // 显示卡片：移除 invisible 和 opacity-0，设置 visible 和 opacity-100
+        // 标记卡片已有内容，允许 hover 显示（设置 data-has-campus 属性）
         const infoCard = w.querySelector('[data-find-campus-info]');
         if (infoCard) {
-            infoCard.classList.remove('invisible', 'opacity-0', 'pointer-events-none');
-            infoCard.classList.add('visible', 'opacity-100', 'pointer-events-auto');
+            infoCard.setAttribute('data-has-campus', '');
         }
     });
     document.querySelectorAll('[data-info-name]').forEach(el => { el.textContent = campus.name; });

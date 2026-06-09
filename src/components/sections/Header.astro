@@ -146,7 +146,7 @@ const logoHref = isBrandPage
 
       {!isBrandPage && (
       <div class="hidden lg:flex items-center gap-5 pr-16 md:pr-24">
-        <div class="relative" data-find-campus-wrapper>
+        <div class="relative group" data-find-campus-wrapper>
           <button
             type="button"
             data-find-campus-btn
@@ -156,10 +156,11 @@ const logoHref = isBrandPage
             <img src="/assets/icons/find-school.svg" alt="" width="18" height="18" class="w-[18px] h-[18px]" />
             <span data-find-campus-label>Find Location</span>
           </button>
-          {/* Hover popover - only visible when a campus is selected */}
+          {/* Hover popover - only visible when a campus is selected AND hovered */}
           <div
             data-find-campus-info
             class="absolute right-0 top-full mt-2 w-72 bg-white rounded-xl shadow-lg border border-border p-4 z-50 invisible opacity-0 transition pointer-events-none"
+            style="--show-on-hover: none;"
           >
             <div class="flex items-center justify-between gap-2 mb-3 pb-3 border-b border-border">
               <span data-info-name class="font-bold text-fg text-base truncate">—</span>
@@ -228,6 +229,13 @@ const logoHref = isBrandPage
     </div>
   </div>
 </header>
+
+<style>
+  /* Find Campus info card - only show on hover when campus is selected */
+  [data-find-campus-wrapper]:hover [data-find-campus-info][data-has-campus] {
+    @apply visible opacity-100 pointer-events-auto;
+  }
+</style>
 
 <script is:inline>
   (function () {
